@@ -1,5 +1,7 @@
 # ChronoGraph-RAG
 
+[![CI](https://github.com/harshil9944/ChronographRAG/actions/workflows/ci.yml/badge.svg)](https://github.com/harshil9944/ChronographRAG/actions/workflows/ci.yml)
+
 **Version-aware temporal RAG for compliance documents.** A local-first agentic retrieval system (LangGraph, Neo4j, Qdrant, Ollama) that answers questions about *which version* of a regulation or policy says what, and *what changed* between versions, with page-, line- and version-level citations.
 
 ## The problem
