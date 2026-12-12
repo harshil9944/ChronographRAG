@@ -1,0 +1,37 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets and local backups (never commit)
+.env
+.env.*
+!.env.example
+*.bak
+
+# Local data stores and caches
+data/qdrant_local/
+data/layout_json/
+.huggingface/
+
+# Documents: download or generate them (see README)
+data/**/*.pdf
+*.pdf
+
+# Benchmark logs (keep the JSON results that are committed on purpose)
+reports/*.log
+reports/*_run[0-9]*.json
+!reports/edpb_summary_run7.json
+!reports/edpb_ragas_run7.json
+
+# Personal notes and editor/agent settings
+practice/
+docs/
+.cursor/
+lawyers-tool/
+LEARNING_GUIDE.md

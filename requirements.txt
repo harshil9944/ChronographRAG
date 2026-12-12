@@ -1,0 +1,15 @@
+langchain
+langchain-core
+langchain-community
+langchain-ollama
+langgraph
+neo4j
+qdrant-client
+pydantic
+sentence-transformers
+pymupdf
+rich
+Pillow
+numpy
+ollama
+ragas==0.4.3

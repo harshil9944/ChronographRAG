@@ -1,0 +1,668 @@
+{
+  "run": "run7",
+  "settings": {
+    "agent_llm": "qwen3.5:4b",
+    "judge_llm": "qwen3.5:4b",
+    "graph_llm": "llama3.2:3b",
+    "chunk_min_max_chars": [
+      "800",
+      "1600"
+    ],
+    "rerank_keep": "8",
+    "reranker": "lexical",
+    "graph_reset": true
+  },
+  "corpus": {
+    "v1": "edpb_rec_01_2020_v1_2020-11.pdf",
+    "v2": "edpb_rec_01_2020_v2_2021-06.pdf"
+  },
+  "questions": 19,
+  "question_mix": {
+    "v1": 4,
+    "v2": 6,
+    "change": 3,
+    "both": 6
+  },
+  "graph": {
+    "entities": 19,
+    "relations": 21
+  },
+  "releases": [
+    "edpb_rec_01_2020_v1_2020-11.pdf: version 1.0, adopted 2020-11-10, consultation draft",
+    "edpb_rec_01_2020_v2_2021-06.pdf: version 2.0, adopted 2021-06-18"
+  ],
+  "version_accuracy_top1": [
+    1.0,
+    10
+  ],
+  "version_accuracy_top5": [
+    1.0,
+    10
+  ],
+  "change_questions_with_both_versions_in_top5": [
+    1.0,
+    3
+  ],
+  "retrieval_ms": {
+    "median": 48.2,
+    "max": 81.3,
+    "slowest": 81.3
+  },
+  "ragas": {
+    "sample_count": 19,
+    "faithfulness": 0.7137651821862349,
+    "answer_relevancy": 0.8823771416150958,
+    "context_precision": 0.6176691728868693,
+    "context_recall": 0.7456140350877193,
+    "retrieval_ms": 81.3,
+    "targets_met": false,
+    "targets": {
+      "faithfulness": 0.9,
+      "answer_relevancy": 0.85,
+      "context_precision": 0.85,
+      "retrieval_ms": 2000.0
+    }
+  },
+  "timings_s": {
+    "ingest": 43.5,
+    "graph": 32.4,
+    "agent": 218.5,
+    "judge": 728.7
+  },
+  "ragas_questions_scored": {
+    "faithfulness": 19,
+    "answer_relevancy": 19,
+    "llm_context_precision_with_reference": 19,
+    "context_recall": 19
+  },
+  "answers_are": "written by Ollama qwen3.5:4b; judge = qwen3.5:4b with JSON mode",
+  "per_question": [
+    {
+      "question": "In the November 2020 consultation draft (version 1.0) of EDPB Recommendations 01/2020, if no legislation governs public authorities' access to personal data, may an exporter rely on subjective factors such as the likelihood of access?",
+      "expected_version": "v1",
+      "retrieved_versions": [
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "retrieval_ms": 70.3,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "No, an exporter may not rely on subjective factors such as the likelihood of access. In the absence of legislation governing how public authorities may access personal data, if an exporter still wishes to proceed with a transfer, they should look into other relevant and objective factors rather than relying on subjective ones like the likelihood of public authorities' access to their data.\n\n*   **Source:** `edpb_rec_01_2020_v1_2020-11.pdf`\n*   **Page:** 3\n*   **Line:** 1\n*   **Version:** 1.0 (Consultation draft, adopted 2020-11-10)\n\nThe document explicitly states: \"In the absence of legislation governing the circumstances in which public authorities may access personal data, if you still wish to proceed with the transfer, you should look into other relevant and objective factors, and not rely on subjective factors such as the likelihood of public authorities' access to your data...\"",
+      "retrieved_contexts": [
+        "A third step is to assess if there is anything in the law or practice of the third country that may impinge\non the effectiveness of the appropriate safeguards of the transfer tools you are relying on, in the\ncontext of your specific transfer. Your assessment should be primarily focused on third country\nlegislation that is relevant to your transfer and the Article 46 GDPR transfer tool you are relying on and\nassessing the law of a third country dealing with access to data by public authorities for the purpose\nof surveillance, please refer to the EDPB European Essential Guarantees recommendations. In\nparticular, this should be carefully considered when the legislation governing the access to data by\npublic authorities is ambiguous or not publicly available. In the absence of legislation governing the\ncircumstances in which public authorities may access personal data, if you still wish to proceed with\nthe transfer, you should look into other relevant and objective factors, and not rely on subjective\nfactors such as the likelihood of public authorities\u2019 access to your data in a manner not in line with EU",
+        "Applied to the situation of data transfers based on Article 46 transfer tools, the EDPB European\nEssential Guarantees recommendations can guide the data exporter and data importer in assessing\nwhether such powers unjustifiably interfere with the data importer\u2019s obligations to ensure essential\nequivalence.\nThe lack of an essentially equivalent level of protection will be especially evident where the legislation\nor practice of the third country relevant to your transfer does not meet the requirements of the\nEuropean Essential Guarantees.\nYour assessment must be based first and foremost on legislation publicly available. However, in some\nsituations this will not suffice because the legislation in the third countries may be lacking. In this case,\nif you still wish to envisage the transfer, you should look into other relevant and objective factors45,\nand not rely on subjective ones such as the likelihood of public authorities\u2019 access to your data in a",
+        "European Essential Guarantees for surveillance measures, 10 November 2020, https://edpb.europa.eu/our-\nwork-tools/our-documents/recommendations/edpb-recommendations-022020-european-essential_en .\nAdopted - version for public consultations\n15",
+        "https://edpb.europa.eu/our-work-tools/our-documents/recommendations/edpb-recommendations-\n022020-european-essential_en .\n44 For instance: Convention 108 (Convention for the Protection of Individuals with regard to Automatic Processing\nof Personal Data, ETS no. 108) or Convention 108+ (Modernised Convention for the Protection of Individuals with\nRegard to the Processing of Personal Data, CETS no 223) provide enforceable, international legal remedies in\ncase of data protection violations and contribute to provide a minimum level of protection of personal data and\nrespect for private life.\nAdopted - version for public consultations\n13",
+        "You may complete your assessment with information obtained from other sources47, such as:\n- Elements demonstrating that a third country authority will seek to access the data with or\nwithout the data importer\u2019s knowledge, in light of reported precedents, legislation and\npractice;\n- Elements demonstrating that a third country authority will be able to access the data through\nthe data importer or through direct interception of the communication channel in light of\nreported precedents, legal powers, and technical, financial, and human resources at its\ndisposal.\nYour assessment may ultimately reveal that the Article 46 GDPR transfer tool you rely on, and the\nappropriate safeguards it contains:\n- Effectively ensures that the transferred personal data is afforded a level of protection in the\nthird country that is essentially equivalent to that guaranteed within the EEA. The third\ncountry\u2019s legislation and practices applicable to the transfer put the data importer in a position",
+        "- This clause could be effective in those situations where the need for technical measures has\nbeen identified by the exporter. It would then have to be provided in a legal form to ensure\nThe exporter could add annexes to the contract with information that the importer would provide,\nbased on its best efforts, on the access to data by public authorities, including in the field of\nintelligence provided the legislation complies with the EDPB European Essential Guarantees, in the\ndestination country. This might help the data exporter to meet its obligation to document its\nassessment of the level of protection in the third country.\n100. The importer could be for instance required to:\nexporter",
+        "125. Development of specific training procedures for personnel in charge of managing requests for access\nto personal data from public authorities, which should be periodically updated to reflect new\nlegislative and jurisprudential developments in the third country and in the EEA. The training\nprocedures should include the requirements of EU law as to access by public authorities to personal\ndata, in particular as following from Article 52 (1) of the Charter of Fundamental Rights. Awareness of\npersonnel should be raised in particular by means of assessment of practical examples of public\nauthorities\u2019 data access requests and by applying the standard following from Article 52(1) of the\nCharter of Fundamental Rights to such practical examples. Such training should take into account the\nparticular situation of the data importer, e.g. legislation and regulations of the third country to which\nthe data importer is subject to, and should be developed where possible in cooperation with the data\nexporter.\nAdopted - version for public consultations\n35",
+        "Recommendations 01/2020 on measures that\nsupplement transfer tools to ensure compliance with\nthe EU level of protection of personal data\nAdopted on 10 November 2020\nAdopted - version for public consultations\n1"
+      ],
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.867,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 0.0
+      }
+    },
+    {
+      "question": "In the June 2021 final version (2.0) of EDPB Recommendations 01/2020, can an exporter take into account the importer's documented practical experience with prior requests for access from public authorities?",
+      "expected_version": "v2",
+      "retrieved_versions": [
+        "v2",
+        "v2",
+        "v2",
+        "v2",
+        "v2"
+      ],
+      "retrieval_ms": 63.9,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "Yes, in the June 2021 final version (2.0) of EDPB Recommendations 01/2020, an exporter can take into account the importer's documented practical experience with prior requests for access from public authorities.\n\nAccording to Recommendation 47, exporters \"may also take into consideration documented practical experience of the importer with relevant prior instances of requests for access received from public authorities in the third country.\" However, this information can only be used as an additional source of information if the legal framework of the third country does not prohibit the importer from providing such information on requests for disclosure or on the absence of such requests. Furthermore, the exporter must document this assessment and note that the absence of prior instances of requests received by the importer can never be considered, by itself, as a decisive factor on the effectiveness of the Article 46 GDPR transfer tool [1].\n\nAdditionally, Recommendation 48 states that exporters should conduct an overall assessment of the law and practice of the third country applicable to their transfer with due diligence and document it thoroughly. This assessment may include considering the practical application of the relevant law, such as the existence or absence of requests for access received by other actors operating within the same sector or related to similar transferred personal data, as well as case law and reports by independent oversight bodies [2].\n\nThe experience could be that of other entities known to the exporter due to previous transfers of the same kind, or which is reported in relevant case-law, reports of NGOs, etc. [3].\n\nIt is important to note that this guidance applies specifically to data transfers based on Article 46 transfer tools and concerns the assessment of whether powers granted to public authorities unjustifiably interfere with the obligations to ensure essential equivalence pursuant to the GDPR or commitments contained in the transfer tool [4].",
+      "retrieved_contexts": [
+        "41. The EDPB European Essential Guarantees (EEG) recommendations47 provide clarifications on the\nelements which have to be assessed to determine whether the legal framework governing access\nto personal data by public authorities in a third country, being national security agencies or law\nenforcement authorities, can be regarded as a justifiable interference48 or not. In particular, this\nshould be carefully considered when the legislation governing the access to data by public\nauthorities is ambiguous or not publicly available. The first requirement of the European Essential\nGuarantees is that there should be a legal framework providing for such access, when it is\nenvisaged, that is publicly available and sufficiently clear.\n42. Applied to the situation of data transfers based on Article 46 transfer tools, the EDPB European\nEssential Guarantees recommendations can guide the data exporter in assessing whether such\npowers unjustifiably interfere with the data exporter and importer\u2019s obligations to ensure\nessential equivalence pursuant to the GDPR or the commitments contained in the transfer tool.",
+        "47. You may also take into consideration documented practical experience of the importer with\nrelevant prior instances of requests for access received from public authorities in the third\ncountry. You will only be able to use the experience of the importer as an additional source of\ninformation if the legal framework of the third country does not prohibit the importer to provide\ninformation on requests for disclosure from public authorities or on the absence of such requests\n(and you should also document such an assessment). You must however note that the absence of\nprior instances of requests received by the importer can never be considered, by itself, as a\ndecisive factor on the effectiveness of the Article 46 GDPR transfer tool that allows the transfer",
+        "For evaluating the elements to be taken into account when assessing the law of a third country dealing\nwith access to data by public authorities for the purpose of surveillance, please refer to the EDPB\nEuropean Essential Guarantees recommendations.\nYou should conduct this assessment with due diligence and document it thoroughly. Your competent\nsupervisory and/or judicial authorities may request it and hold you accountable for any decision you\ntake on that basis.",
+        "secure. This concern applies in particular to public key algorithms that are at the time of writing in common use.\nIn consequence, the data exporter has to consider that public authorities may undertake to access encrypted\ndata in the circumstances described in paragraph No. 80, and store it until their resources are sufficient for\nfurther processing at that time would no longer constitute an infringement of the rights of data subjects, e.g.,\nbecause the data can no longer be used to directly or indirectly identify them.\nhttps://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final\nAdopted\n30",
+        "Applied to the situation of data transfers based on Article 46 transfer tools, the EDPB European\nEssential Guarantees recommendations can guide the data exporter and data importer in assessing\nwhether such powers unjustifiably interfere with the data importer\u2019s obligations to ensure essential\nequivalence.\nsituations this will not suffice because the legislation in the third countries may be lacking. In this case,\nif you still wish to envisage the transfer, you should look into other relevant and objective factors45,\nand not rely on subjective ones such as the likelihood of public authorities\u2019 access to your data in a",
+        "take into account the particular situation of the data importer, e.g. legislation and regulations of\nthe third country to which the data importer is subject to, and should be developed where\npossible in cooperation with the data exporter.\nin the third country is compatible with EU law.102 When the request is incompatible, these\npolicies would not suffice to ensure an equivalent level of protection of the personal data and,\nas said above, transfers must be stopped or appropriate supplementary measures to avoid the\naccess must be put in place.\nThese records should be made available to the data exporter, who should in turn provide them to\nthe data subjects concerned.",
+        "on the practical application of the relevant law (e.g. the existence or absence of requests for\naccess received by other actors operating within the same sector and/or related to similar\ntransferred personal data57 and/or the application of the law in practice, such as case law and\nreports by independent oversight bodies).\n48. You should conduct this overall assessment of the law and practice of the third country of your\nimporter applicable to your transfer with due diligence and document it thoroughly. Your\nany decision you take on that basis.58\n57 The experience could be that of other entities you directly know because of previous transfers of the same\nkind you put in place, or which is reported in relevant case-law, reports of NGOs, etc. (see Annex 3).",
+        "| Version 2.0 | 18 June 2021 | Adoption of the Recommendations after public consultation |\n| --- | --- | --- |\n| Version 1.0 | 10 November 2020 | Adoption of the Recommendations for public consulation |"
+      ],
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.932,
+        "llm_context_precision_with_reference": 0.5,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "How did the third step (assessing the third country) change between version 1.0 of November 2020 and version 2.0 of June 2021?",
+      "expected_version": "change",
+      "retrieved_versions": [
+        "v2",
+        "v1",
+        "v2",
+        "v1",
+        "v2"
+      ],
+      "retrieval_ms": 81.3,
+      "top1_right_version": null,
+      "both_or_right_in_top5": true,
+      "answer": "In version 1.0 (November 2020), the third step was to assess if there was anything in the law or practice of the third country that may impinge on the effectiveness of the appropriate safeguards, with a specific instruction to refer to the EDPB European Essential Guarantees recommendations when assessing laws regarding access to data by public authorities for surveillance purposes [edpb_rec_01_2020_v1_2020-11.pdf, Page 3, Line 1, version 1.0].\n\nIn version 2.0 (June 2021), the third step was to assess if there is anything in the law and/or practices in force of the third country that may impinge on the effectiveness of the appropriate safeguards, with a direct instruction to refer to the EDPB European Essential Guarantees recommendations for evaluating elements related to access to data by public authorities for surveillance [edpb_rec_01_2020_v2_2021-06.pdf, Page 4, Line 19, version 2.0].\n\nThe documents do not explicitly state how the third step changed between the two versions other than noting that version 2.0 includes \"and/or practices in force\" and places a focus on examining practices of public authorities alongside legislation [edpb_rec_01_2020_v2_2021-06.pdf, Page 3, Line 44, version 2.0]. The documents also do not detail the specific criteria used to determine what constitutes an \"impingement\" on effectiveness in either version.",
+      "retrieved_contexts": [
+        "A fourth step is to identify and adopt supplementary measures that are necessary to bring the level\nof protection of the data transferred up to the EU standard of essential equivalence. This step is only\nnecessary if your assessment reveals that the third country legislation impinges on the effectiveness\nof the Article 46 GDPR transfer tool you are relying on or you intend to rely on in the context of your\ntransfer. These recommendations contain (in annex 2) a non-exhaustive list of examples of\nmeasures may be effective in some countries, but not necessarily in others. You will be responsible for\nassessing their effectiveness in the context of the transfer, and in light of the third country law and the",
+        "A third step is to assess if there is anything in the law or practice of the third country that may impinge\non the effectiveness of the appropriate safeguards of the transfer tools you are relying on, in the\ncontext of your specific transfer. Your assessment should be primarily focused on third country\nlegislation that is relevant to your transfer and the Article 46 GDPR transfer tool you are relying on and\nassessing the law of a third country dealing with access to data by public authorities for the purpose\nof surveillance, please refer to the EDPB European Essential Guarantees recommendations. In",
+        "For evaluating the elements to be taken into account when assessing the law of a third country dealing\nwith access to data by public authorities for the purpose of surveillance, please refer to the EDPB\nEuropean Essential Guarantees recommendations.\nA fourth step is to identify and adopt supplementary measures that are necessary to bring the level\nof protection of the data transferred up to the EU standard of essential equivalence. This step is only\nnecessary if your assessment reveals that the third country legislation and/or practices impinge on the\neffectiveness of the Article 46 GDPR transfer tool you are relying on or you intend to rely on in the\n4",
+        "appropriate intervals, or when significant changes come to light (see step 6).\n- Does not effectively ensure an essentially equivalent level of protection. The data importer\ncannot comply with its obligations, owing to the third country\u2019s legislation and/or practices\napplicable to the transfer. The CJEU underlined that where Article 46 GDPR transfer tools fall\nAdopted - version for public consultations\n14",
+        "personal data to third countries can be a difficult exercise. Being aware of where the personal data\nwherever it is processed. You must also verify that the data you transfer is adequate, relevant and\nlimited to what is necessary in relation to the purposes for which it is transferred to and processed in\nthe third country.\nA second step is to verify the transfer tool your transfer relies on, amongst those listed under Chapter\nV GDPR. If the European Commission has already declared the country, region or sector to which you\nare transferring the data as adequate, through one of its adequacy decisions under Article 45 GDPR or\nunder the previous Directive 95/46 as long as the decision is still in force, you will not need to take any\nfurther steps, other than monitoring that the adequacy decision remains valid. In the absence of an\nAdopted - version for public consultations\n2",
+        "A third step is to assess if there is anything in the law and/or practices in force of the third country\nthat may impinge on the effectiveness of the appropriate safeguards of the transfer tools you are\nrelying on, in the context of your specific transfer. Your assessment should be focused first and\nforemost on third country legislation that is relevant to your transfer and the Article 46 GDPR transfer\ntool you are relying on. Examining also the practices of the third country\u2019s public authorities will allow\nAdopted\n3",
+        "You must identify on a case-by-case basis which supplementary measures could be effective for a set\nof transfers to a specific third country when using a specific Article 46 GDPR transfer tool. You will be",
+        "| Version 2.0 | 18 June 2021 | Adoption of the Recommendations after public consultation |\n| --- | --- | --- |\n| Version 1.0 | 10 November 2020 | Adoption of the Recommendations for public consulation |"
+      ],
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.825,
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 0.5
+      }
+    },
+    {
+      "question": "In the November 2020 consultation draft (version 1.0), for which kind of transfers does the second step say Article 46 GDPR transfer tools are needed, and when may Article 49 derogations be relied on?",
+      "expected_version": "v1",
+      "retrieved_versions": [
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "retrieval_ms": 57.3,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "In the November 2020 consultation draft (version 1.0), Article 46 GDPR transfer tools are needed for transfers that are **regular and repetitive** when there is no adequacy decision from the European Commission. For **occasional and non-repetitive transfers**, organizations may rely on derogations provided for in Article 49 GDPR, subject to meeting specific conditions.\n\n*   **Transfers requiring Article 46 tools:** In the absence of an adequacy decision, one must rely on transfer tools listed under Articles 46 GDPR for \"regular and repetitive\" transfers [edpb_rec_01_2020_v1_2020-11.pdf, Page 2, Line 33, version 1.0].\n*   **When Article 49 derogations may be relied on:** Derogations under Article 49 GDPR may be used for \"occasional and non-repetitive\" transfers if the strict conditions set forth in that provision are met [edpb_rec_01_2020_v1_2020-11.pdf, Page 2, Line 33, version 1.0].\n\nThe document notes that Article 49 derogations have an exceptional nature and must be interpreted restrictively [edpb_rec_01_2020_v1_2020-11.pdf, Page 11, Line 1, version 1.0].",
+      "retrieved_contexts": [
+        "wherever it is processed. You must also verify that the data you transfer is adequate, relevant and\nlimited to what is necessary in relation to the purposes for which it is transferred to and processed in\nthe third country.\nA second step is to verify the transfer tool your transfer relies on, amongst those listed under Chapter\nV GDPR. If the European Commission has already declared the country, region or sector to which you\nare transferring the data as adequate, through one of its adequacy decisions under Article 45 GDPR or\nunder the previous Directive 95/46 as long as the decision is still in force, you will not need to take any\nfurther steps, other than monitoring that the adequacy decision remains valid. In the absence of an\nadequacy decision, you need to rely on one of the transfer tools listed under Articles 46 GDPR for\ntransfers that are regular and repetitive. Only in some cases of occasional and non-repetitive transfers\nyou may be able to rely on one of the derogations provided for in Article 49 GDPR, if you meet the\nconditions.\nAdopted - version for public consultations\n2",
+        "Article 46 GDPR transfer tools\n-\n-\n-\n-\n-\nDerogations\n24.\nBesides adequacy decisions and Article 46 GDPR transfer tools, the GDPR contains a third avenue\nallowing transfers of personal data in certain situations. Subject to specific conditions, you may still be\nable to transfer personal data based on a derogation listed in Article 49 GDPR.\nArticle 49 GDPR has an exceptional nature. The derogations it contains must be interpreted\nrestrictively and mainly relate to processing activities that are occasional and non-repetitive. The EDPB\nhas issued its Guidelines 2/2018 on derogations of Article 49 under Regulation 2016/679. 36\nBefore relying on an Article 49 GDPR derogation, you must check whether your transfer meets the\nstrict conditions this provision sets forth for each of them.\nIf your transfer can neither be legally based on an adequacy decision, nor on an Article 49 derogation,\nyou need to continue with step 3.\nAdopted - version for public consultations\n11",
+        "A second step you must take is to identify the transfer tools you are relying on amongst those Chapter\nV GDPR lists and envisages.\nThe effect of such an adequacy decision is that personal data can flow from the EEA to that third\ncountry without any Article 46 GDPR transfer tool being necessary.\ncountries (Articles 13.1.f and 14.1.f GDPR). In particular, you must inform them of the existence or absence of an\nor the second subparagraph of Article 49.1 GDPR, refer to the appropriate or suitable safeguards and the means\nby which to obtain a copy of them or where they have been made available. The information provided to the\ndata subject must be correct and current, especially in light of the Court\u2019s case law concerning transfers.",
+        "You must identify on a case-by-case basis which supplementary measures could be effective for a set\nof transfers to a specific third country when using a specific Article 46 GDPR transfer tool. You will be",
+        "A third step is to assess if there is anything in the law or practice of the third country that may impinge\non the effectiveness of the appropriate safeguards of the transfer tools you are relying on, in the\ncontext of your specific transfer. Your assessment should be primarily focused on third country\nlegislation that is relevant to your transfer and the Article 46 GDPR transfer tool you are relying on and\nassessing the law of a third country dealing with access to data by public authorities for the purpose\nof surveillance, please refer to the EDPB European Essential Guarantees recommendations. In\nparticular, this should be carefully considered when the legislation governing the access to data by\npublic authorities is ambiguous or not publicly available. In the absence of legislation governing the\ncircumstances in which public authorities may access personal data, if you still wish to proceed with\nthe transfer, you should look into other relevant and objective factors, and not rely on subjective\nfactors such as the likelihood of public authorities\u2019 access to your data in a manner not in line with EU",
+        "appropriate intervals, or when significant changes come to light (see step 6).\n- Does not effectively ensure an essentially equivalent level of protection. The data importer\ncannot comply with its obligations, owing to the third country\u2019s legislation and/or practices\napplicable to the transfer. The CJEU underlined that where Article 46 GDPR transfer tools fall\n46 Art. 5(2) GDPR.\nAdopted - version for public consultations\n14",
+        "This section describes in a non-exhaustive manner examples of technical measures, which may\nsupplement safeguards found in Article 46 GDPR transfer tools to ensure compliance with the level of\nprotection required under EU law in the context of a transfer of personal data to a third country. These\nmeasures will be especially needed where the law of that country imposes on the data importer\nobligations which are contrary to the safeguards of Article 46 GDPR transfer tools and are, in particular,\ncapable of impinging on the contractual guarantee of an essentially equivalent level of protection\nagainst access by the public authorities of that third country to that data67.",
+        "To know what may be required for you (the data exporter) to be able to continue with or to conduct\nnew transfers of personal data22, the first step is to ensure that you are fully aware of your transfers\n(know your transfers). Recording and mapping all transfers can be a complex exercise for entities\nengaging into multiple, diverse and regular transfers with third countries and using a series of\nprocessors and sub-processors. Knowing your transfers is an essential first step to fulfil your obligations\nunder the principle of accountability.\n18 Article 5 (2) and Article 28 (3) (h) GDPR.\ndata between EEA and non-EEA public authorities and bodies; see https://edpb.europa.eu/our-work-\ntools/public-consultations-art-704/2020/guidelines-22020-articles-46-2-and-46-3-b_en\n21 Article 5(2) GDPR and Article 24 (1) GDPR.\n22 Please note that remote access by an entity from a third country to data located in the EEA is also considered\na transfer."
+      ],
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.889,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "According to version 1.0 of November 2020, what must the exporter's assessment of the third country be primarily focused on?",
+      "expected_version": "v1",
+      "retrieved_versions": [
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "retrieval_ms": 55.7,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "According to version 1.0 of November 2020, the exporter's assessment of the third country must be primarily focused on third country legislation that is relevant to the transfer and the Article 46 GDPR transfer tool being relied upon [edpb_rec_01_2020_v1_2020-11.pdf, Page 3, Line 1, version 1.0, adopted 2020-11-10, consultation draft].",
+      "retrieved_contexts": [
+        "A third step is to assess if there is anything in the law or practice of the third country that may impinge\non the effectiveness of the appropriate safeguards of the transfer tools you are relying on, in the\ncontext of your specific transfer. Your assessment should be primarily focused on third country\nlegislation that is relevant to your transfer and the Article 46 GDPR transfer tool you are relying on and\nassessing the law of a third country dealing with access to data by public authorities for the purpose\nof surveillance, please refer to the EDPB European Essential Guarantees recommendations. In",
+        "113. Conditions for effectiveness:\n- The legal order of the third country must offer effective legal avenues to challenge orders to\ndisclose data.\n- This clause will always offer a very limited additional protection as an order to disclose data\nmay be lawful under the legal order of the third country, but this legal order may not meet EU\nstandards. This contractual measure will necessarily need to be complementary to other\n- The challenges to the orders must have a suspensive effect under the law of the third country.\n- The importer will need to be able to document and demonstrate to the exporter the actions\nit has taken, exercising its best efforts, to fulfill this commitment.\nAdopted - version for public consultations\n32",
+        "Applied to the situation of data transfers based on Article 46 transfer tools, the EDPB European\nEssential Guarantees recommendations can guide the data exporter and data importer in assessing\nwhether such powers unjustifiably interfere with the data importer\u2019s obligations to ensure essential\nequivalence.\nThe lack of an essentially equivalent level of protection will be especially evident where the legislation\nor practice of the third country relevant to your transfer does not meet the requirements of the\nEuropean Essential Guarantees.\nYour assessment must be based first and foremost on legislation publicly available. However, in some\nsituations this will not suffice because the legislation in the third countries may be lacking. In this case,",
+        "- This clause could be effective in those situations where the need for technical measures has\nbeen identified by the exporter. It would then have to be provided in a legal form to ensure\nThe exporter could add annexes to the contract with information that the importer would provide,\nbased on its best efforts, on the access to data by public authorities, including in the field of\nintelligence provided the legislation complies with the EDPB European Essential Guarantees, in the\ndestination country. This might help the data exporter to meet its obligation to document its\nassessment of the level of protection in the third country.\n100. The importer could be for instance required to:\nexporter",
+        "- Does not effectively ensure an essentially equivalent level of protection. The data importer\ncannot comply with its obligations, owing to the third country\u2019s legislation and/or practices\napplicable to the transfer. The CJEU underlined that where Article 46 GDPR transfer tools fall\nAdopted - version for public consultations\n14",
+        "GDPR transfer tool85 and the resulting conflict of obligations for the importer. The importer would\nnotify simultaneously and as soon as possible the exporter and/or the competent supervisory\nauthority from the EEA, insofar as possible under the third country legal order.\n115. Conditions for effectiveness:\n- Such information on the protection conferred by EU law and the conflict of obligations should\nhave some legal effect in the legal order of the third country, such as a judicial or administrative\nreview of the order or request for access, the requirement of a judicial warrant, and/or a\ntemporary suspension of the order to add some protection to the data.\n- The legal system of the country must not prevent the importer from notifying the exporter\nor at least the competent supervisory authority from the EEA of the order or request for access\nreceived.\n- The importer will need to be able to document and demonstrate to the exporter the actions\nit has taken, exercising its best efforts, to fulfill this commitment.",
+        "You must identify on a case-by-case basis which supplementary measures could be effective for a set\nof transfers to a specific third country when using a specific Article 46 GDPR transfer tool. You will be",
+        "- The notification needs to take place before access is granted to the data. Otherwise, by the\ntime the exporter receives the notification, the rights of the individual may have already been\nviolated if the request is based on laws of that third country that exceed what the level of data\nprotection afforded under EU law permits. The notification may still serve to prevent future\nviolations and to allow the exporter to fulfil its duty to suspend the transfer of personal data\nto the third country and/or terminate the contract.\n- The data importer must monitor any legal or policy developments that might lead to its\ninability to comply with its obligations, and promptly inform the data exporter of any such\nchanges and developments, and if possible ahead of their implementation to enable the data\nexporter to recover the data from the data importer.\n- The clauses should provide for a quick mechanism whereby the data exporter authorises the\ndata importer to promptly secure or return the data to the data exporter, or if this is not\nfeasible, delete or securely encrypt the data without necessarily waiting for the exporter\u2019s\ninstructions, if a specific threshold to be agreed between the data exporter and the data\nimporter is met. The importer should implement this mechanism from the beginning of the"
+      ],
+      "ragas": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.946,
+        "llm_context_precision_with_reference": 0.7,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "In version 1.0 (November 2020), what must the assessment reveal for the fourth step of adopting supplementary measures to be necessary?",
+      "expected_version": "v1",
+      "retrieved_versions": [
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "retrieval_ms": 52.7,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "In version 1.0 (November 2020), the fourth step of adopting supplementary measures is only necessary if the assessment reveals that third country legislation impinges on the effectiveness of the Article 46 GDPR transfer tool you are relying on or intend to rely on in the context of your transfer [edpb_rec_01_2020_v1_2020-11.pdf, Page 3, Line 15, version 1.0, adopted 2020-11-10, consultation draft].\n\nThe documents do not specify other conditions that must be revealed for this step to be necessary; they only state the condition regarding the impingement on the effectiveness of the transfer tool.",
+      "retrieved_contexts": [
+        "A fourth step is to identify and adopt supplementary measures that are necessary to bring the level\nof protection of the data transferred up to the EU standard of essential equivalence. This step is only\nnecessary if your assessment reveals that the third country legislation impinges on the effectiveness\nof the Article 46 GDPR transfer tool you are relying on or you intend to rely on in the context of your\ntransfer. These recommendations contain (in annex 2) a non-exhaustive list of examples of\nsupplementary measures with some of the conditions they would require to be effective. As is the case\nfor the appropriate safeguards contained in the Article 46 transfer tools, some supplementary\nmeasures may be effective in some countries, but not necessarily in others. You will be responsible for",
+        "ANNEX 2: EXAMPLES OF SUPPLEMENTARY MEASURES\n69.\nThe following measures are examples of supplementary measures you could consider when you reach\nStep 4 \u201cAdopt supplementary measures\u201d. This list is not exhaustive. Selecting and implementing one\nor several of these measures will not necessarily and systematically ensure that your transfer meets\nthe essential equivalence standard that EU law requires. You should select those supplementary\nmeasures that can effectively guarantee this level of protection for your transfers.\nAny supplementary measure may only be deemed effective in the meaning of the CJEU judgment\n\u201cSchrems II\u201d if and to the extent that it addresses the specific deficiencies identified in your assessment\nof the legal situation in the third country. If, ultimately, you cannot ensure an essentially equivalent\nlevel of protection, you must not transfer the personal data.",
+        "You must identify on a case-by-case basis which supplementary measures could be effective for a set\nof transfers to a specific third country when using a specific Article 46 GDPR transfer tool. You will be\nable to build on your previous assessments under steps (1, 2 and 3 above) and check against their\nfindings the potential effectiveness of the supplementary measures in guaranteeing the required level\nof protection.",
+        "also require you to combine several supplementary measures. You may ultimately find that no\nsupplementary measure can ensure an essentially equivalent level of protection for your specific\ntransfer. In those cases where no supplementary measure is suitable, you must avoid, suspend or\nterminate the transfer to avoid compromising the level of protection of the personal data. You should\nalso conduct this assessment of supplementary measures with due diligence and document it.\nA fifth step is to take any formal procedural steps the adoption of your supplementary measure may\nrequire, depending on the Article 46 GDPR transfer tool you are relying on. These recommendations\nThe sixth and final step will be for you to re-evaluate at appropriate intervals the level of protection\nafforded to the data you transfer to third countries and to monitor if there have been or there will be",
+        "appropriate intervals, or when significant changes come to light (see step 6).\nAdopted - version for public consultations\n14",
+        "You should conduct this assessment with due diligence and document it thoroughly. Your competent\nA fourth step is to identify and adopt supplementary measures that are necessary to bring the level\nof protection of the data transferred up to the EU standard of essential equivalence. This step is only\nnecessary if your assessment reveals that the third country legislation and/or practices impinge on the\neffectiveness of the Article 46 GDPR transfer tool you are relying on or you intend to rely on in the\n4",
+        "Recommendations 01/2020 on measures that\nsupplement transfer tools to ensure compliance with\nthe EU level of protection of personal data\nAdopted on 10 November 2020\nAdopted - version for public consultations\n1",
+        "136. Adoption and regular review of internal policies to assess the suitability of the implemented\ncomplementary measures and identify and implement additional or alternative solutions when\nnecessary, to ensure that an equivalent level of protection to that guaranteed within the EU of the\npersonal data transferred is maintained.\nAdopted - version for public consultations\n37"
+      ],
+      "ragas": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.905,
+        "llm_context_precision_with_reference": 0.667,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "Under version 2.0, what options does an exporter have when its transferred data or importer might fall within the scope of problematic legislation in the third country?",
+      "expected_version": "v2",
+      "retrieved_versions": [
+        "v2",
+        "v2",
+        "v2",
+        "v2",
+        "v2"
+      ],
+      "retrieval_ms": 62.2,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "Under version 2.0 of the document, when an exporter's transferred data or importer might fall within the scope of problematic legislation in a third country, the exporter has the following options:\n\n*   **Suspend the transfer.**\n*   **Implement supplementary measures** to proceed with the transfer.\n*   **Proceed with the transfer without implementing supplementary measures**, provided the exporter can consider and demonstrate that they have no reason to believe that relevant and problematic legislation will be interpreted or applied in practice to cover their transferred data and importer.\n\nThe document notes that if there are uncertainties surrounding the potential application of such legislation, these three options remain available. However, the document does not specify different options based on whether the data is already encrypted before transmission; it presents the same set of decisions regarding problematic legislation regardless of the technical measures used elsewhere in the assessment.",
+      "retrieved_contexts": [
+        "specific technical measures would have to be implemented (see supra the technical measures\nsuggested).\n104. Conditions for effectiveness:\n- This clause could be effective in those situations where the need for technical measures has\nbeen identified by the exporter. It would then have to be provided in a legal form to ensure\nthat the importer also commits to put in place the necessary technical measures if need be.\n105. The exporter could add annexes to the contract with information that the importer would have\nprovided before the conclusion of the contract, based on its best efforts, on the access to data by\npublic authorities, including in the field of intelligence, provided the legislation complies with the\nEDPB European Essential Guarantees, in the destination country. This might help the data\nexporter to meet its obligation to document its assessment of the level of protection in the third\ncountry. It may also underscore the obligation of the importer to assist the exporter in its\nassessment and engage its liability in providing it with information that is objective, reliable,\nrelevant, verifiable and publicly available or otherwise accessible information.\nexporter.",
+        "\u2022 \u201cData exporter\u201d means the controller or processor within the EEA who transfers personal data to\na controller or processor in a third country.\n\u2022 \u201cData importer\u201d means the controller or processor in a third country who receives or gets access\nto personal data transferred from the EEA.\n\u2022 \u201cArticle 46 GDPR transfer tool\u201d: refers to the appropriate safeguards under Article 46 GDPR that\ndata exporters shall put in place when transferring personal data to a third country, in the absence\nof an adequacy decision pursuant to Article 45(3) GDPR. Article 46(2) and (3) of the GDPR contains\n\u2022 \u201cSCCs\u201d means standard data protection clauses (or \u201cstandard contractual clauses\u201d) adopted by\nthe European Commission for personal data transfers between controllers or processors in the\nEEA and controllers or processors outside the EEA. Standard contractual clauses adopted by the\nEuropean Commission are a transfer tool under the GDPR, as per Article 46(2)(c) and (5) GDPR.",
+        "The CJEU held that Section 702 of the U.S. FISA does not respect the minimum safeguards resulting\nfrom the principle of proportionality under EU law and cannot be regarded as limited to what is strictly\nnecessary. This means that the level of protection of the programs authorised by Section 702 FISA is\nnot essentially equivalent to the safeguards required under EU law.\nIf your assessment of the relevant U.S. legislation leads you to consider that your transfer might fall\nwithin the scope of Section 702 FISA, but you are unsure if it falls within its practical scope of\napplication, you may decide either:",
+        "In the first two situations, you will have to suspend the transfer or implement adequate supplementary\nmeasures if you wish to proceed with it.\nIn the third situation, in light of uncertainties surrounding the potential application of problematic\nlegislation to your transfer, you may decide to: suspend the transfer; implement supplementary\nmeasures to proceed with it; or alternatively, you may decide to proceed with the transfer without\nimplementing supplementary measures if you consider and are able to demonstrate and document\nthat you have no reason to believe that relevant and problematic legislation will be interpreted and/or\napplied in practice so as to cover your transferred data and importer.",
+        "legislation that your Article 46 GDPR transfer tool can be effectively applied. You will have to\ncheck if there are indications of practices in force in the country that are incompatible with EU\nlaw and the commitments of the Article 46 GDPR transfer tool. If there are incompatible\nwithout adequate supplementary measures), an essentially equivalent level of protection. In\nsuch case, if you wish to proceed with the transfer, you will have to implement adequate\nsupplementary measures.\nof this problematic legislation.51\nIn light of uncertainties surrounding the potential application of problematic legislation to your\ntransfer, you may then decide to:\n\uf0b7\nSuspend the transfer;\n\uf0b7",
+        "words, exporters may be required to implement the measures described in this paper even if their\ndata importers are covered by an adequacy decision, just as controllers and processors may be\nrequired to implement them when data is processed within the EEA.\nUse Case 1: Data storage for backup and other purposes that do not require access to data in\nthe clear\n84. A data exporter uses a hosting service provider in a third country to store personal data, e.g. for\n1. the personal data is processed using strong encryption before transmission, and the identity\nof the importer is verified,\n2. the encryption algorithm and its parameterization (e.g., key length, operating mode, if\n3. the strength of the encryption and key length takes into account the specific time period during\nwhich the confidentiality of the encrypted personal data must be preserved,81\nfor",
+        "107. This information could be provided by way of structured questionnaires that the importer would\nfill in and sign and compounded by the importer\u2019s contractual obligation to declare within a set\nperiod of time any potential change to this information, as is current practice for due diligence\nprocesses.\n108. Conditions for effectiveness:\n- The importer must be able to provide the exporter with these types of information to the best\nof its knowledge and after having used its best efforts to obtain it.\n- This obligation imposed on the importer is a means to ensure that the exporter becomes and\nremains aware of the risks attached to the transfer of data to a third country. It will thus enable\nthe exporter to desist from concluding the contract, or if the information changes following its\nconclusion, to fulfil its obligation to suspend the transfer and/or terminate the contract if the\nlaw of the third country, the safeguards contained in the Article 46 GDPR transfer tool used\nand any additional safeguards it may have adopted can no longer ensure a level of protection",
+        "protection afforded under EU law permits. The notification may still serve to prevent future\nviolations and to allow the exporter to fulfil its duty to suspend the transfer of personal data\nto the third country and/or terminate the contract.\n- The data importer must monitor any legal or policy developments that might lead to its\ninability to comply with its obligations, and promptly inform the data exporter of any such\nchanges and developments, and if possible ahead of their implementation to enable the data\nexporter to recover the data from the data importer.\n- The clauses should provide for a quick mechanism whereby the data exporter authorises the\ndata importer to promptly secure or return the data to the data exporter, or if this is not\nfeasible, delete or securely encrypt the data without necessarily waiting for the exporter\u2019s\ninstructions, if a specific threshold99 to be agreed between the data exporter and the data"
+      ],
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.985,
+        "llm_context_precision_with_reference": 0.417,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "According to version 2.0, in which situations is examining the practices of the third country's public authorities especially relevant?",
+      "expected_version": "v2",
+      "retrieved_versions": [
+        "v2",
+        "v2",
+        "v2",
+        "v2",
+        "v2"
+      ],
+      "retrieval_ms": 46.8,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "According to version 2.0, examining the practices of a third country's public authorities is especially relevant in situations involving **country surveillance measures** within the context of international data transfers, as this examination helps determine if there is anything in the law or practices that may impinge on the effectiveness of appropriate safeguards for transferred personal data.\n\nThe documents do not specify other particular situations beyond those related to country surveillance measures and the general assessment of third-country legislation and practices affecting transfer tools.",
+      "retrieved_contexts": [
+        "country surveillance measures, in the context of international data transfers. These standards\nthe effective protection of the personal data transferred.49 Examining the practices in force in the\nthird country will be especially important for your assessment in the situations described below.\n43.1 Relevant legislation in the third country may formally meet EU standards on fundamental",
+        "A third step is to assess if there is anything in the law and/or practices in force of the third country\nthat may impinge on the effectiveness of the appropriate safeguards of the transfer tools you are\nrelying on, in the context of your specific transfer. Your assessment should be focused first and\nforemost on third country legislation that is relevant to your transfer and the Article 46 GDPR transfer\ntool you are relying on. Examining also the practices of the third country\u2019s public authorities will allow\nAdopted\n3",
+        "In the first two situations, you will have to suspend the transfer or implement adequate supplementary\nmeasures if you wish to proceed with it.\nIn the third situation, in light of uncertainties surrounding the potential application of problematic\nlegislation to your transfer, you may decide to: suspend the transfer; implement supplementary\nmeasures to proceed with it; or alternatively, you may decide to proceed with the transfer without\nimplementing supplementary measures if you consider and are able to demonstrate and document\nthat you have no reason to believe that relevant and problematic legislation will be interpreted and/or\napplied in practice so as to cover your transferred data and importer.",
+        "31. This assessment must contain elements concerning access to data by public authorities of the\nthird country of your importer such as:\n- Elements on whether public authorities of the third country of your importer may seek to\naccess the data with or without the data importer\u2019s knowledge, in light of legislation, practice\nand reported precedents;\n- Elements on whether public authorities of the third country of your importer may be able to\naccess the data through the data importer or through the telecommunication providers or\ncommunication channels in light of legislation, legal powers, technical, financial, and human\nresources at their disposal and of reported precedents.\nIdentifying laws and practices relevant in light of all circumstances of the transfer",
+        "by introducing checks and eliminating automatisms for attempts from public authorities to access\ndata in a manner not compliant with EU standards).",
+        "For evaluating the elements to be taken into account when assessing the law of a third country dealing\nwith access to data by public authorities for the purpose of surveillance, please refer to the EDPB\nEuropean Essential Guarantees recommendations.\nYou should conduct this assessment with due diligence and document it thoroughly. Your competent\nsupervisory and/or judicial authorities may request it and hold you accountable for any decision you\ntake on that basis.\nof protection of the data transferred up to the EU standard of essential equivalence. This step is only\nnecessary if your assessment reveals that the third country legislation and/or practices impinge on the\neffectiveness of the Article 46 GDPR transfer tool you are relying on or you intend to rely on in the\n4",
+        "47. You may also take into consideration documented practical experience of the importer with\nrelevant prior instances of requests for access received from public authorities in the third\ncountry. You will only be able to use the experience of the importer as an additional source of\ninformation if the legal framework of the third country does not prohibit the importer to provide\ninformation on requests for disclosure from public authorities or on the absence of such requests\n(and you should also document such an assessment). You must however note that the absence of"
+      ],
+      "ragas": {
+        "faithfulness": 0.667,
+        "answer_relevancy": 0.959,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "When was version 1.0 of EDPB Recommendations 01/2020 adopted, and when was version 2.0 adopted?",
+      "expected_version": "v2",
+      "retrieved_versions": [
+        "v2",
+        "neo4j",
+        "v2",
+        "v1",
+        "v2"
+      ],
+      "retrieval_ms": 38.2,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "Version 1.0 of EDPB Recommendations 01/2020 was adopted on 10 November 2020, and version 2.0 was adopted on 18 June 2021.\n\n*   Version 1.0 adoption date: \"Adopted on 10 November 2020\" [edpb_rec_01_2020_v1_2020-11.pdf, Page 1, Line 1, version 1.0, adopted 2020-11-10, consultation draft].\n*   Version 2.0 adoption date: \"Adopted on 18 June 2021\" [edpb_rec_01_2020_v2_2021-06.pdf, Page 1, Line 4, version 2.0, adopted 2021-06-18].",
+      "retrieved_contexts": [
+        "(8)The EDPB has decided, on its own initiative, to examine this question and to provide controllers and\nprocessors, acting as exporters, with recommendations on the process they may follow to identify and\nadopt supplementary measures. These recommendations aim at providing a methodology for the\nexporters to determine whether and which additional measures would need to be put in place for their\ntransfers. It is the primary responsibility of exporters to ensure that the data transferred is afforded in\nthese recommendations, the EDPB seeks to encourage consistent application of the GDPR and the\nCourt\u2019s ruling, pursuant to the EDPB\u2019s mandate7\nHAS ADOPTED THE FOLLOWING RECOMMENDATION:\n4 C-311/18 (Schrems II), paragraphs 132 and 133.\nAdopted - version for public consultations\n6",
+        "https://edpb.europa.eu/our-work-tools/our-documents/recommendations/edpb-recommendations-\n022020-european-essential_en .\nAdopted - version for public consultations\n13",
+        "46 See Articles 47 and 52 of the EU Charter of Fundamental Rights, Article 23.1 GDPR, C-311/18 (Schrems II),\nparagraphs 174 and 187, and EDPB Recommendations 02/2020 on the European Essential Guarantees for\nsurveillance measures, 10 November 2020.\n47 EDPB Recommendations 02/2020 on the European Essential Guarantees for surveillance measures, 10\nNovember 2020.\nAdopted\n16",
+        "European Essential Guarantees for surveillance measures, 10 November 2020, https://edpb.europa.eu/our-\nwork-tools/our-documents/recommendations/edpb-recommendations-022020-european-essential_en .\nAdopted\n23",
+        "European Essential Guarantees for surveillance measures, 10 November 2020, https://edpb.europa.eu/our-\nwork-tools/our-documents/recommendations/edpb-recommendations-022020-european-essential_en .\nAdopted - version for public consultations\n15",
+        "Recommendations 01/2020 on measures that\nsupplement transfer tools to ensure compliance with\nthe EU level of protection of personal data\nAdopted on 10 November 2020\nAdopted - version for public consultations\n1",
+        "Version 2.0\nAdopted on 18 June 2021\nAdopted\n1",
+        "(8)The EDPB has decided, on its own initiative, to examine this question and to provide controllers and\nprocessors, acting as exporters, with recommendations on the process they may follow to identify and\nadopt supplementary measures. These recommendations aim at providing a methodology for the\nexporters to determine whether and which additional measures would need to be put in place for their\ntransfers. It is the primary responsibility of exporters to ensure that the data transferred is afforded in\nCourt\u2019s ruling, pursuant to the EDPB\u2019s mandate.7\nHAS ADOPTED THE FOLLOWING RECOMMENDATIONS:\n4 C-311/18 (Schrems II), paragraphs 132 and 133.\nAdopted\n8"
+      ],
+      "ragas": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.987,
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "How does the description of Article 49 GDPR derogations in the second step differ between version 1.0 and version 2.0?",
+      "expected_version": "change",
+      "retrieved_versions": [
+        "v2",
+        "v1",
+        "v2",
+        "v1",
+        "v2"
+      ],
+      "retrieval_ms": 77.0,
+      "top1_right_version": null,
+      "both_or_right_in_top5": true,
+      "answer": "Based on the retrieved documents, there is no difference in the description of Article 49 GDPR derogations between Version 1.0 and Version 2.0 regarding their nature or interpretation; both versions describe them as exceptional and requiring restrictive interpretation. However, Version 2.0 provides a more detailed explanation of why these derogations are exceptional compared to Version 1.0.\n\n**Version 1.0 Description:**\nVersion 1.0 states that Article 49 GDPR has an \"exceptional nature\" and that its derogations \"must be interpreted restrictively.\" It further notes that they \"mainly relate to processing activities that are occasional and non-repetitive.\"\n*   **Citation:** [edpb_rec_01_2020_v1_2020-11.pdf, Page 11, Line 1, version 1.0, adopted 2020-11-10, consultation draft]\n\n**Version 2.0 Description:**\nVersion 2.0 also states that Article 49 GDPR has an \"exceptional nature\" and must be interpreted in a way that does not contradict its nature as exceptions from the rule requiring adequate protection or appropriate safeguards. It reiterates that derogations cannot become \"the rule\" in practice and need to be restricted to specific situations. Unlike Version 1.0, it does not explicitly mention that these activities are \"occasional and non-repetitive.\"\n*   **Citation:** [edpb_rec_01_2020_v2_2021-06.pdf, Page 13, Line 1, version 2.0, adopted 2021-06-18]\n\n**Not Covered:**\nThe documents do not describe the specific conditions or types of situations listed in Article 49 GDPR itself (e.g., explicit consent, vital interests), nor do they detail how to proceed if a transfer cannot be based on an adequacy decision or an Article 49 derogation (though both versions mention continuing to Step 3).\n*   **Citation:** [edpb_rec_01_2020_v1_2020-11.pdf, Page 11, Line 1, version 1.0, adopted 2020-11-10, consultation draft] and [edpb_rec_01_2020_v2_2021-06.pdf, Page 13, Line 31, version 2.0, adopted 2021-06-18]",
+      "retrieved_contexts": [
+        "Article 46 GDPR transfer tools\n-\n-\n-\n-\n-\nDerogations\n24.\nBesides adequacy decisions and Article 46 GDPR transfer tools, the GDPR contains a third avenue\nallowing transfers of personal data in certain situations. Subject to specific conditions, you may still be\nable to transfer personal data based on a derogation listed in Article 49 GDPR.\nArticle 49 GDPR has an exceptional nature. The derogations it contains must be interpreted\nrestrictively and mainly relate to processing activities that are occasional and non-repetitive. The EDPB\nhas issued its Guidelines 2/2018 on derogations of Article 49 under Regulation 2016/679. 36\nBefore relying on an Article 49 GDPR derogation, you must check whether your transfer meets the\nstrict conditions this provision sets forth for each of them.\nIf your transfer can neither be legally based on an adequacy decision, nor on an Article 49 derogation,\nyou need to continue with step 3.\nAdopted - version for public consultations\n11",
+        "-\n-\n-\n-\n-\n-\n-\n38 C-311/18 (Schrems II), paragraphs 105 and second finding.\n28.2 GDPR.\nAdopted - version for public consultations\n12",
+        "appropriate intervals, or when significant changes come to light (see step 6).\n46 Art. 5(2) GDPR.\nAdopted - version for public consultations\n14",
+        "Article 46 GDPR transfer tools\nDerogations\n24. Besides adequacy decisions and Article 46 GDPR transfer tools, the GDPR contains a third avenue\nallowing transfers of personal data in certain situations. Subject to specific conditions, you may\nstill be able to transfer personal data based on a derogation listed in Article 49 GDPR.\n25. Article 49 GDPR has an exceptional nature. The derogations it contains must be interpreted in a\nway which does not contradict the very nature of the derogations as being exceptions from the\nrule that personal data may not be transferred to a third country unless the country provides for\nan adequate level of data protection or, alternatively, appropriate safeguards are put in place.\nDerogations cannot become \u201cthe rule\u201d in practice, but need to be restricted to specific situations.",
+        "27. If your transfer can neither be legally based on an adequacy decision, nor on an Article 49\nderogation, you need to continue with Step 3.",
+        "Step 3: Assess whether the Article 46 GDPR transfer tool you are relying on is",
+        "Step 3: Assess whether the Article 46 GDPR transfer tool you are relying on is",
+        "10 Recital 4 of the GDPR and C-507/17 Google LLC, successor in law to Google Inc. v. Commission nationale de\n12 Article 5.2 and Article 28.3 (h) GDPR.\n13 Article 44 and recital 101 GDPR, as well as Article 47(2)(d) GDPR.\nAdopted - version for public consultations\n7"
+      ],
+      "ragas": {
+        "faithfulness": 0.077,
+        "answer_relevancy": 0.961,
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 0.0
+      }
+    },
+    {
+      "question": "What is the first step of the EDPB roadmap for transfers of personal data to third countries?",
+      "expected_version": "both",
+      "retrieved_versions": [
+        "v2",
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "retrieval_ms": 29.1,
+      "top1_right_version": null,
+      "both_or_right_in_top5": null,
+      "answer": "The first step of the EDPB roadmap for transfers of personal data to third countries is to ensure that the data exporter is fully aware of their transfers, a concept referred to as \"know your transfers.\" This involves recording and mapping all transfers, which can be a complex exercise for entities engaging in multiple, diverse, and regular transfers with third countries using various processors and sub-processors. Knowing your transfers is considered an essential first step to fulfill obligations under the principle of accountability.\n\n**Citation:**\n[edpb_rec_01_2020_v1_2020-11.pdf, Page 8, Line 20, version 1.0, adopted 2020-11-10, consultation draft] To know what may be required for you (the data exporter) to be able to continue with or to conduct new transfers of personal data, the first step is to ensure that you are fully aware of your transfers (know your transfers).",
+      "retrieved_contexts": [
+        "To know what may be required for you (the data exporter) to be able to continue with or to conduct\nnew transfers of personal data22, the first step is to ensure that you are fully aware of your transfers\n(know your transfers). Recording and mapping all transfers can be a complex exercise for entities\nengaging into multiple, diverse and regular transfers with third countries and using a series of\nprocessors and sub-processors. Knowing your transfers is an essential first step to fulfil your obligations\nunder the principle of accountability.\n22 Please note that remote access by an entity from a third country to data located in the EEA is also considered\na transfer.",
+        "requires controllers to be responsible for, and be able to demonstrate compliance with the GDPR\nprinciples relating to processing of personal data.\nTo help exporters (be they controllers or processors, private entities or public bodies, processing\npersonal data within the scope of application of the GDPR) with the complex task of assessing third\ncountries and identifying appropriate supplementary measures where needed, the European Data\nProtection Board (EDPB) has adopted these recommendations. These recommendations provide",
+        "requires controllers to be responsible for, and be able to demonstrate compliance with the GDPR\nprinciples relating to processing of personal data.\nTo help exporters (be they controllers or processors, private entities or public bodies, processing\npersonal data within the scope of application of the GDPR) with the complex task of assessing third\ncountries and identifying appropriate supplementary measures where needed, the European Data\nProtection Board (EDPB) has adopted these recommendations. These recommendations provide",
+        "8. To know what may be required for you (the data exporter) to be able to continue with or to\nconduct new transfers of personal data,23 the first step is to ensure that you are fully aware of\nyour transfers (know your transfers). Recording and mapping all transfers can be a complex\nexercise for entities engaging into multiple, diverse and regular transfers with third countries and\nusing a series of processors and sub-processors. Knowing your transfers is an essential first step\nto fulfil your obligations under the principle of accountability.",
+        "1. a data exporter transfers personal data to a data importer in a third country by making it\navailable in an information system in a way that allows the importer direct access to data of\nits own choice, or by transferring it directly, individually or in bulk, through use of a\ncommunication service,\n2. the importer87 processes the data in the clear in the third country (including for its own\npurposes where the importer is a controller),\n3. the power granted to public authorities of the recipient country to access the transferred data\ngoes beyond what is necessary and proportionate in a democratic society, where in practice\nproblematic legislation of the third country applies to the transfers in question (see Step 3),\nthen the EDPB is incapable of envisioning an effective technical measure to prevent that access from\ninfringing on the data subject\u2019s fundamental rights.",
+        "41. The EDPB European Essential Guarantees (EEG) recommendations47 provide clarifications on the\nelements which have to be assessed to determine whether the legal framework governing access\nto personal data by public authorities in a third country, being national security agencies or law\nenforcement authorities, can be regarded as a justifiable interference48 or not. In particular, this\nshould be carefully considered when the legislation governing the access to data by public\nauthorities is ambiguous or not publicly available. The first requirement of the European Essential\nGuarantees is that there should be a legal framework providing for such access, when it is\nenvisaged, that is publicly available and sufficiently clear.\n42. Applied to the situation of data transfers based on Article 46 transfer tools, the EDPB European\nEssential Guarantees recommendations can guide the data exporter in assessing whether such\npowers unjustifiably interfere with the data exporter and importer\u2019s obligations to ensure\nessential equivalence pursuant to the GDPR or the commitments contained in the transfer tool.\nThe lack of an essentially equivalent level of protection will be especially evident where the\nlegislation and/or practices of the third country relevant to your transfer do not meet the",
+        "personal data to third countries can be a difficult exercise. Being aware of where the personal data\ngoes is however necessary to ensure that it is afforded an essentially equivalent level of protection\nwherever it is processed. You must also verify that the data you transfer is adequate, relevant and\nlimited to what is necessary in relation to the purposes for which it is transferred to and processed in\nthe third country.\nA second step is to verify the transfer tool your transfer relies on, amongst those listed under Chapter\nV GDPR. If the European Commission has already declared the country, region or sector to which you\nare transferring the data as adequate, through one of its adequacy decisions under Article 45 GDPR or\nunder the previous Directive 95/46 as long as the decision is still in force, you will not need to take any\nfurther steps, other than monitoring that the adequacy decision remains valid. In the absence of an\nadequacy decision, you need to rely on one of the transfer tools listed under Articles 46 GDPR for\ntransfers that are regular and repetitive. Only in some cases of occasional and non-repetitive transfers\nyou may be able to rely on one of the derogations provided for in Article 49 GDPR, if you meet the\nconditions.",
+        "personal data to third countries can be a difficult exercise. Being aware of where the personal data\ngoes is however necessary to ensure that it is afforded an essentially equivalent level of protection\nwherever it is processed. You must also verify that the data you transfer is adequate, relevant and\nlimited to what is necessary in relation to the purposes for which it is processed.\nA second step is to verify the transfer tool your transfer relies on, amongst those listed under Chapter\nV GDPR. If the European Commission has already declared the country, region or sector to which you\nare transferring the data as adequate, through one of its adequacy decisions under Article 45 GDPR or\nunder the previous Directive 95/46 as long as the decision is still in force, you will not need to take any\nfurther steps, other than monitoring that the adequacy decision remains valid. In the absence of an"
+      ],
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.989,
+        "llm_context_precision_with_reference": 0.143,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "According to the two versions, when is the fourth step of adopting supplementary measures necessary, and how did the trigger change?",
+      "expected_version": "change",
+      "retrieved_versions": [
+        "v2",
+        "v1",
+        "v2",
+        "v2",
+        "v1"
+      ],
+      "retrieval_ms": 74.5,
+      "top1_right_version": null,
+      "both_or_right_in_top5": true,
+      "answer": "According to the documents, the fourth step of adopting supplementary measures is necessary when an assessment reveals that third-country legislation impinges on the effectiveness of the Article 46 GDPR transfer tool being relied upon. This condition applies in both versions of the document.\n\nThe trigger for this step did not change between the two versions; both state that the step is only necessary if the assessment shows such an impairment or if one intends to rely on the transfer tool.\n\n*   **Version 1.0 (adopted 2020-11-10):** \"This step is only necessary if your assessment reveals that the third country legislation impinges on the effectiveness of the Article 46 GDPR transfer tool you are relying on or you intend to rely on in the context of your transfer.\" [Source: edpb_rec_01_2020_v1_2020-11.pdf, Page 3, Line 15]\n*   **Version 2.0 (adopted 2021-06-18):** The text regarding the trigger for Step 4 is identical to Version 1.0: \"This step is only necessary if your assessment reveals that the third country legislation impinges on the effectiveness of the Article 46 GDPR transfer tool you are relying on or you intend to rely on in the context of your transfer.\" [Source: edpb_rec_01_2020_v1_2020-11.pdf, Page 3, Line 15]\n\nThe documents do not specify other triggers for Step 4 beyond this assessment finding. They also do not detail when supplementary measures are *not* necessary, other than implying they are only required when the specific deficiencies identified in the assessment cannot be addressed by the transfer tool alone.",
+      "retrieved_contexts": [
+        "A fourth step is to identify and adopt supplementary measures that are necessary to bring the level\nof protection of the data transferred up to the EU standard of essential equivalence. This step is only\nnecessary if your assessment reveals that the third country legislation impinges on the effectiveness\nof the Article 46 GDPR transfer tool you are relying on or you intend to rely on in the context of your\ntransfer. These recommendations contain (in annex 2) a non-exhaustive list of examples of\nsupplementary measures with some of the conditions they would require to be effective. As is the case\nfor the appropriate safeguards contained in the Article 46 transfer tools, some supplementary\nmeasures may be effective in some countries, but not necessarily in others. You will be responsible for",
+        "ANNEX 2: EXAMPLES OF SUPPLEMENTARY MEASURES\n69.\nThe following measures are examples of supplementary measures you could consider when you reach\nStep 4 \u201cAdopt supplementary measures\u201d. This list is not exhaustive. Selecting and implementing one\nor several of these measures will not necessarily and systematically ensure that your transfer meets\nthe essential equivalence standard that EU law requires. You should select those supplementary\nmeasures that can effectively guarantee this level of protection for your transfers.\nAny supplementary measure may only be deemed effective in the meaning of the CJEU judgment\n\u201cSchrems II\u201d if and to the extent that it addresses the specific deficiencies identified in your assessment\nof the legal situation in the third country. If, ultimately, you cannot ensure an essentially equivalent",
+        "ANNEX 2: EXAMPLES OF SUPPLEMENTARY MEASURES\n74. The following measures are examples of supplementary measures you could consider when you\nreach Step 4 \u201cAdopt supplementary measures\u201d. This list is not exhaustive. You may explore other\nsupplementary measures. Future technological, legal or organisational developments may lead to\nthe emergence of new supplementary measures for you to consider. Selecting and implementing\none or several of these measures will not necessarily and systematically ensure that your transfer\nmeets the essential equivalence standard that EU law requires. You should select those\nsupplementary measures that can effectively guarantee this level of protection for your transfers.\n75. Any supplementary measure may only be deemed effective in the meaning of the CJEU judgment\n\u201cSchrems II\u201d if and to the extent that it - by itself or in combination with others - addresses the\nspecific deficiencies identified in your assessment of the situation in the third country as regards",
+        "59. The procedural steps you may have to take in case you have identified effective supplementary\nmeasures to be put in place may differ depending on the Article 46 GDPR transfer tool you are\nusing or you envisage to use.",
+        "The procedural steps you may have to take in case you have identified effective supplementary\nmeasures to be put in place may differ depending on the Article 46 GDPR transfer tool you are using\nor you envisage to use.\nlevel of data protection. You should be able to demonstrate this, including the unambiguity of all\nclauses, according to the accountability principle and your obligation to provide for a sufficient level of",
+        "You must identify on a case-by-case basis which supplementary measures could be effective for a set\nof transfers to a specific third country when using a specific Article 46 GDPR transfer tool. You will be\nable to build on your previous assessments under steps (1, 2 and 3 above) and check against their\nfindings the potential effectiveness of the supplementary measures in guaranteeing the required level\nof protection.",
+        "51. You must identify on a case-by-case basis which supplementary measures could be effective for a\nset of transfers to a specific third country when using a specific Article 46 GDPR transfer tool. You\nof data to the same third country. Some of the data planned for transfer may require\nsupplementary measures whereas other data may not (considering formal and/or practical",
+        "appropriate intervals, or when significant changes come to light (see step 6)."
+      ],
+      "ragas": {
+        "faithfulness": 0.9,
+        "answer_relevancy": 0.817,
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 0.333
+      }
+    },
+    {
+      "question": "What must an exporter do if no supplementary measure can ensure an essentially equivalent level of protection for its transfer?",
+      "expected_version": "both",
+      "retrieved_versions": [
+        "v1",
+        "v2",
+        "v2",
+        "v2",
+        "v2"
+      ],
+      "retrieval_ms": 33.7,
+      "top1_right_version": null,
+      "both_or_right_in_top5": null,
+      "answer": "If no supplementary measure can ensure an essentially equivalent level of protection for a specific transfer, the exporter must avoid, suspend, or terminate the transfer to avoid compromising the level of protection of the personal data.\n\n*   **Source:** edpb_rec_01_2020_v2_2021-06.pdf (Version 2.0)\n    *   **Page:** 4\n    *   **Line:** 30\n    *   **Citation:** [edpb_rec_01_2020_v2_2021-06.pdf, Page 4, Line 30, version 2.0, adopted 2021-06-18]\n*   **Source:** edpb_rec_01_2020_v1_2020-11.pdf (Version 1.0)\n    *   **Page:** 3\n    *   **Line:** 25\n    *   **Citation:** [edpb_rec_01_2020_v1_2020-11.pdf, Page 3, Line 25, version 1.0, adopted 2020-11-10]\n\nThe documents do not specify any alternative actions the exporter must take other than avoiding, suspending, or terminating the transfer in this scenario.",
+      "retrieved_contexts": [
+        "examples of supplementary measures with some of the conditions they would require to be effective.\nAs is the case for the appropriate safeguards contained in the Article 46 transfer tools, some\nsupplementary measures may be effective in some countries, but not necessarily in others. You will be\nresponsible for assessing their effectiveness in the context of the transfer, and in light of the third\ncountry law and practices and the transfer tool you are relying on, as you will be held accountable for\nany decision you take on that basis. This might also require you to combine several supplementary\nmeasures. You may ultimately find that no supplementary measure can ensure an essentially\nequivalent level of protection for your specific transfer. In those cases where no supplementary\nmeasure is suitable, you must avoid, suspend or terminate the transfer to avoid compromising the\n4",
+        "also require you to combine several supplementary measures. You may ultimately find that no\nsupplementary measure can ensure an essentially equivalent level of protection for your specific\ntransfer. In those cases where no supplementary measure is suitable, you must avoid, suspend or\nterminate the transfer to avoid compromising the level of protection of the personal data. You should\nalso conduct this assessment of supplementary measures with due diligence and document it.\nA fifth step is to take any formal procedural steps the adoption of your supplementary measure may\nrequire, depending on the Article 46 GDPR transfer tool you are relying on. These recommendations\nThe sixth and final step will be for you to re-evaluate at appropriate intervals the level of protection\nafforded to the data you transfer to third countries and to monitor if there have been or there will be",
+        "ANNEX 2: EXAMPLES OF SUPPLEMENTARY MEASURES\n69.\nThe following measures are examples of supplementary measures you could consider when you reach\nStep 4 \u201cAdopt supplementary measures\u201d. This list is not exhaustive. Selecting and implementing one\nor several of these measures will not necessarily and systematically ensure that your transfer meets\nthe essential equivalence standard that EU law requires. You should select those supplementary\nmeasures that can effectively guarantee this level of protection for your transfers.\nAny supplementary measure may only be deemed effective in the meaning of the CJEU judgment\n\u201cSchrems II\u201d if and to the extent that it addresses the specific deficiencies identified in your assessment\nof the legal situation in the third country. If, ultimately, you cannot ensure an essentially equivalent\nlevel of protection, you must not transfer the personal data.",
+        "taken together, do not constitute a supplementary measure that ensures an essentially\nequivalent level of protection if the data importer is in possession of the cryptographic keys.\n99. In some situations, these measures may complement and reinforce the safeguards the transfer\ntool and relevant legislation of the third country may provide, when, taking into account the\ncircumstances of the transfer, these do not meet all the conditions required to ensure a level of\nprotection essentially equivalent to that guaranteed within the EEA. Provided the nature of",
+        "- Does not effectively ensure an essentially equivalent level of protection. The data importer\ncannot comply with its obligations, owing to the third country\u2019s legislation and/or practices\napplicable to the transfer. The CJEU underlined that where Article 46 GDPR transfer tools fall",
+        "then the EDPB considers that the split processing performed provides an effective supplementary\nmeasure.\nThe measures described below under certain scenarios would not be effective in ensuring an\nessentially equivalent level of protection for the data transferred to the third country. Therefore,\nthey would not qualify as adequate supplementary measures.\nUse Case 6: Transfer to cloud services providers or other processors which require access to\ndata in the clear\n94.",
+        "You must identify on a case-by-case basis which supplementary measures could be effective for a set\nof transfers to a specific third country when using a specific Article 46 GDPR transfer tool. You will be\nable to build on your previous assessments under steps (1, 2 and 3 above) and check against their\nfindings the potential effectiveness of the supplementary measures in guaranteeing the required level\nof protection.",
+        "51. You must identify on a case-by-case basis which supplementary measures could be effective for a\nset of transfers to a specific third country when using a specific Article 46 GDPR transfer tool. You\ndo not need to repeat the assessment every time you conduct the same transfer of a specific type\nof data to the same third country. Some of the data planned for transfer may require\nsupplementary measures whereas other data may not (considering formal and/or practical"
+      ],
+      "ragas": {
+        "faithfulness": 0.385,
+        "answer_relevancy": 0.986,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "What are the fifth and sixth steps of the EDPB roadmap?",
+      "expected_version": "both",
+      "retrieved_versions": [
+        "v1",
+        "v2",
+        "v2",
+        "v1",
+        "v1"
+      ],
+      "retrieval_ms": 36.2,
+      "top1_right_version": null,
+      "both_or_right_in_top5": null,
+      "answer": "Based on the retrieved documents, here are the fifth and sixth steps of the EDPB roadmap:\n\n*   **Fifth step:** Take any formal procedural steps that the adoption of your supplementary measure may require, depending on the Article 46 GDPR transfer tool you are relying on. This is based on the principle of accountability applied to data transfers.\n    *   *Source:* [edpb_rec_01_2020_v2_2021-06.pdf](edpb_rec_01_2020_v2_2021-06.pdf), Page 4, Line 41, version 2.0, adopted 2021-06-18\n*   **Sixth step:** Re-evaluate at appropriate intervals the level of protection afforded to the personal data you transfer to third countries and monitor if there have been or will be any changes. This is described as the final step in the roadmap.\n    *   *Source:* [edpb_rec_01_2020_v2_2021-06.pdf](edpb_rec_01_2020_v2_2021-06.pdf), Page 4, Line 41, version 2.0, adopted 2021-06-18\n\nThe documents do not provide a detailed list of specific procedural steps required for the fifth step other than noting that they depend on the Article 46 GDPR transfer tool being used.",
+      "retrieved_contexts": [
+        "A fifth step is to take any formal procedural steps the adoption of your supplementary measure may\nrequire, depending on the Article 46 GDPR transfer tool you are relying on. These recommendations\nThe sixth and final step is to re-evaluate at appropriate intervals the level of protection afforded to\nthe personal data you transfer to third countries and to monitor if there have been or there will be any\nAdopted\n4",
+        "59. The procedural steps you may have to take in case you have identified effective supplementary\nmeasures to be put in place may differ depending on the Article 46 GDPR transfer tool you are\nusing or you envisage to use.",
+        "To help exporters (be they controllers or processors, private entities or public bodies, processing\npersonal data within the scope of application of the GDPR) with the complex task of assessing third\ncountries and identifying appropriate supplementary measures where needed, the European Data\nProtection Board (EDPB) has adopted these recommendations. These recommendations provide\nexporters with a series of steps to follow, potential sources of information, and some examples of\nsupplementary measures that could be put in place.",
+        "To help exporters (be they controllers or processors, private entities or public bodies, processing\npersonal data within the scope of application of the GDPR) with the complex task of assessing third\ncountries and identifying appropriate supplementary measures where needed, the European Data\nProtection Board (EDPB) has adopted these recommendations. These recommendations provide\nexporters with a series of steps to follow, potential sources of information, and some examples of\nsupplementary measures that could be put in place.",
+        "application of the GDPR principle of accountability to the data transfers.18\n2 ROADMAP: APPLYING THE PRINCIPLE OF ACCOUNTABILITY TO DATA\nTRANSFERS IN PRACTICE\n6. What follows is a roadmap of the steps to take in order to find out if you (the data exporter) need\nto put in place supplementary measures to be able to legally transfer data outside the EEA. \u201cYou\u201d",
+        "the need for controllers and processors to respect the accountability principle. Below, the EDPB lists\nsome examples of organisational measures that exporters can implement, albeit the list is not\nexhaustive and other measures may also be appropriate :\nInternal policies for governance of transfers especially with groups of enterprises\n124. Adoption of adequate internal policies with clear allocation of responsibilities for data transfers,\npublic authorities to access the data. Especially in case of transfers among groups of enterprises,\nthese policies may include, among others, the appointment of a specific team, which should be based\nwithin the EEA, composed by experts on IT, data protection and privacy laws, to deal with requests\nthat involve personal data transferred from the EU; the notification to the senior legal and corporate\nmanagement and to the data exporter upon receipt of such requests; the procedural steps to\nchallenge disproportionate or unlawful requests and the provision of transparent information to\ndata subjects.",
+        "to the data transfers.18\n2 ROADMAP: APPLYING THE PRINCIPLE OF ACCOUNTABILITY TO DATA\nTRANSFERS IN PRACTICE\n6.\nWhat follows is a roadmap of the steps to take in order to find out if you (the data exporter) need to\nput in place supplementary measures to be able to legally transfer data outside the EEA. \u201cYou\u201d in this",
+        "Step 5: Procedural steps if you have identified effective supplementary measures ............ 17"
+      ],
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.97,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 0.0
+      }
+    },
+    {
+      "question": "Which CJEU judgment led to EDPB Recommendations 01/2020, and on what date was it delivered?",
+      "expected_version": "both",
+      "retrieved_versions": [
+        "v1",
+        "v2",
+        "v2",
+        "v2",
+        "v2"
+      ],
+      "retrieval_ms": 29.9,
+      "top1_right_version": null,
+      "both_or_right_in_top5": null,
+      "answer": "The CJEU judgment that led to EDPB Recommendations 01/2020 is the judgment of 16 July 2020 in *Data Protection Commissioner v Facebook Ireland Ltd, Maximillian Schrems* (C-311/18), known as *Schrems II*.\n\nThis judgment was delivered on **16 July 2020**.\n\n**Source:** [edpb_rec_01_2020_v1_2020-11.pdf, Page 5, Line 34, version 1.0](https://edpb.europa.eu/our-work-tools/our-documents/recommendations/edpb-recommendations-012020-data-protection-transfer-international_en)",
+      "retrieved_contexts": [
+        "2 CJEU judgment of 16 July 2020, Data Protection Commissioner v Facebook Ireland Ltd, Maximillian Schrems,\n(hereinafter C-311/18 (Schrems II)), second finding.",
+        "46 See Articles 47 and 52 of the EU Charter of Fundamental Rights, Article 23.1 GDPR, C-311/18 (Schrems II),\nparagraphs 174 and 187, and EDPB Recommendations 02/2020 on the European Essential Guarantees for\nsurveillance measures, 10 November 2020.\n47 EDPB Recommendations 02/2020 on the European Essential Guarantees for surveillance measures, 10\nNovember 2020.",
+        "(8)The EDPB has decided, on its own initiative, to examine this question and to provide controllers and\nprocessors, acting as exporters, with recommendations on the process they may follow to identify and\nadopt supplementary measures. These recommendations aim at providing a methodology for the\nexporters to determine whether and which additional measures would need to be put in place for their\ntransfers. It is the primary responsibility of exporters to ensure that the data transferred is afforded in\nCourt\u2019s ruling, pursuant to the EDPB\u2019s mandate.7\nHAS ADOPTED THE FOLLOWING RECOMMENDATIONS:\n4 C-311/18 (Schrems II), paragraphs 132 and 133.",
+        "(8)The EDPB has decided, on its own initiative, to examine this question and to provide controllers and\nprocessors, acting as exporters, with recommendations on the process they may follow to identify and\nadopt supplementary measures. These recommendations aim at providing a methodology for the\nexporters to determine whether and which additional measures would need to be put in place for their\ntransfers. It is the primary responsibility of exporters to ensure that the data transferred is afforded in\nthese recommendations, the EDPB seeks to encourage consistent application of the GDPR and the\nCourt\u2019s ruling, pursuant to the EDPB\u2019s mandate7\nHAS ADOPTED THE FOLLOWING RECOMMENDATION:\n4 C-311/18 (Schrems II), paragraphs 132 and 133.",
+        "https://edpb.europa.eu/our-work-tools/our-documents/recommendations/edpb-recommendations-\n022020-european-essential_en .",
+        "28 See FAQ nr. 11 \u201cit should be borne in mind that even providing access to data from a third country, for instance\nfor administration purposes, also amounts to a transfer\u201d, EDPB Frequently Asked Questions on the judgment of\nthe Court of Justice of the European Union in Case C-311/18 - Data Protection Commissioner v Facebook Ireland\nLtd and Maximillian Schrems, 23 July 2020.",
+        "58 See EDPB Frequently Asked Questions on the judgment of the Court of Justice of the European Union in Case\nC-311/18 - Data Protection Commissioner v Facebook Ireland Ltd and Maximillian Schrems adopted 23 July 2020\nand in particular FAQ 5, 6 and 9. See also Clause 4(g) Commission Decision 2010/87/EU; Clause 5(a) Commission"
+      ],
+      "ragas": {
+        "faithfulness": 0.667,
+        "answer_relevancy": 0.959,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "What will supervisory authorities do if they find that an essentially equivalent level of protection cannot be ensured for a data transfer?",
+      "expected_version": "both",
+      "retrieved_versions": [
+        "v2",
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "retrieval_ms": 38.8,
+      "top1_right_version": null,
+      "both_or_right_in_top5": null,
+      "answer": "If supervisory authorities find that an essentially equivalent level of protection cannot be ensured for a data transfer, they will suspend or prohibit the transfer following an investigation or a complaint. Additionally, if the competent supervisory authority determines that the required level of protection is not being ensured, it has the power to suspend or end transfers of personal data to the third country.\n\n*   **Source:** `edpb_rec_01_2020_v1_2020-11.pdf`, Page 3, Line 37, version 1.0\n    *   **Claim:** Supervisory authorities will suspend or prohibit data transfers in those cases where, following an investigation or complaint, they find that an essentially equivalent level of protection cannot be ensured.\n*   **Source:** `edpb_rec_01_2020_v2_2021-06.pdf`, Page 5, Line 1, version 2.0\n    *   **Claim:** Supervisory authorities will suspend or prohibit data transfers in those cases where they find that an essentially equivalent level of protection cannot be ensured, following an investigation or a complaint.\n*   **Source:** `edpb_rec_01_2020_v2_2021-06.pdf`, Page 28, Line 13, version 2.0\n    *   **Claim:** If the level of protection is not essentially equivalent, you must not transfer the personal data.\n*   **Source:** `edpb_rec_01_2020_v2_2021-06.pdf`, Page 26, Line 1, version 2.0\n    *   **Claim:** The competent supervisory authority has the power to suspend or end transfers of personal data to the third country if the protection of the data transferred that EU law requires... is not ensured.",
+      "retrieved_contexts": [
+        "the level of protection of personal data.\nSupervisory authorities will continue exercising their mandate to monitor the application of the GDPR\nand enforce it. Supervisory authorities will pay due consideration to the actions exporters take to\nensure that the data they transfer is afforded an essentially equivalent level of protection. As the Court\nrecalls, supervisory authorities will suspend or prohibit data transfers in those cases where, following\nan investigation or complaint, they find that an essentially equivalent level of protection cannot be\nensured.\nSupervisory authorities will continue developing guidance for exporters and coordinating their actions\nin the EDPB to ensure consistency in the application of EU data protection law.",
+        "developments that may affect it. The principle of accountability requires continuous vigilance of the\nlevel of protection of personal data.\nSupervisory authorities will continue exercising their mandate to monitor the application of the GDPR\nand enforce it. Supervisory authorities will pay due consideration to the actions exporters take to\nensure that the data they transfer is afforded an essentially equivalent level of protection. As the Court\nrecalls, supervisory authorities will suspend or prohibit data transfers in those cases where they find\nthat an essentially equivalent level of protection cannot be ensured, following an investigation or a\ncomplaint.\nSupervisory authorities will continue developing guidance for exporters and coordinating their actions\nin the EDPB to ensure consistency in the application of EU data protection law.",
+        "The competent supervisory authority may impose any other corrective measure (e.g. a fine) if, despite\nthe fact that you cannot demonstrate an essentially equivalent level of protection in the third country,\nyou start or continue the transfer.",
+        "the practices of its public authorities (e.g. accessing personal data held by the private sector or\nwhen enforcing -or not- legislation as supervisory or judicial bodies) may clearly indicate that\nthey do not normally apply/comply with the legislation that governs, in principle, their activities.\nthe Article 46 GDPR tool will not be able to effectively ensure, by itself (i.e. without\nsupplementary measures), an essentially equivalent level of protection. In such case, if you wish\nto proceed with the transfer, you will have to implement adequate supplementary measures.\n43.2 Relevant legislation in the third country (e.g. on access to personal data held by the private\nsupplementary measures.",
+        "also require you to combine several supplementary measures. You may ultimately find that no\nsupplementary measure can ensure an essentially equivalent level of protection for your specific\ntransfer. In those cases where no supplementary measure is suitable, you must avoid, suspend or\nterminate the transfer to avoid compromising the level of protection of the personal data. You should\nA fifth step is to take any formal procedural steps the adoption of your supplementary measure may\nrequire, depending on the Article 46 GDPR transfer tool you are relying on. These recommendations\nspecify these formalities. You may need to consult your competent supervisory authorities on some of\nthem.\nThe sixth and final step will be for you to re-evaluate at appropriate intervals the level of protection\nafforded to the data you transfer to third countries and to monitor if there have been or there will be",
+        "equivalent level of protection, you must not transfer the personal data.\n77. This section describes in a non-exhaustive manner examples of technical measures, which may\nsupplement safeguards found in Article 46 GDPR transfer tools to ensure compliance with the\nlevel of protection required under EU law in the context of a transfer of personal data to a third\ncountry. These measures will be especially needed where the law of that country imposes on the",
+        "fails to achieve for the personal data you transfer a level of protection essentially equivalent,\nsupplementary measures may fill the gap.\n72. Where you are not able to find or implement effective supplementary measures that ensure that\nthe transferred personal data enjoys an essentially equivalent level of protection, you must not\nstart transferring personal data to the third country concerned on the basis of your chosen\ntransfer tool. If you are already conducting transfers, you are required to promptly suspend or\nend the transfer of personal data.\n73. The competent supervisory authority has the power to suspend or end transfers of personal data\nto the third country if the protection of the data transferred that EU law requires, in particular\nArticles 45 and 46 GDPR and the Charter of Fundamental Rights, is not ensured.\nFor the European Data Protection Board\nThe Chair\n(Andrea Jelinek)\nAdopted\n26",
+        "taken together, do not constitute a supplementary measure that ensures an essentially\nequivalent level of protection if the data importer is in possession of the cryptographic keys.\n99. In some situations, these measures may complement and reinforce the safeguards the transfer\ntool and relevant legislation of the third country may provide, when, taking into account the\ncircumstances of the transfer, these do not meet all the conditions required to ensure a level of\nprotection essentially equivalent to that guaranteed within the EEA. Provided the nature of\ncontractual measures, generally not capable of binding the authorities of that third country when\nthey are not party to the contract,91 these measures may often need to be combined with other"
+      ],
+      "ragas": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.989,
+        "llm_context_precision_with_reference": 0.81,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "In version 2.0, who may request the exporter's documented assessment of the third country and hold the exporter accountable?",
+      "expected_version": "v2",
+      "retrieved_versions": [
+        "v2",
+        "v2",
+        "v2",
+        "v2",
+        "v2"
+      ],
+      "retrieval_ms": 48.2,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "The context was insufficient to answer the question.",
+      "retrieved_contexts": [
+        "together with other types of information obtained from other sources, as part of your overall\nassessment of the laws and practices of the third country in relation to your transfer. The relevant\nResults of your assessment\n48. You should conduct this overall assessment of the law and practice of the third country of your\nimporter applicable to your transfer with due diligence and document it thoroughly. Your",
+        "For evaluating the elements to be taken into account when assessing the law of a third country dealing\nwith access to data by public authorities for the purpose of surveillance, please refer to the EDPB\nEuropean Essential Guarantees recommendations.\nYou should conduct this assessment with due diligence and document it thoroughly. Your competent\nsupervisory and/or judicial authorities may request it and hold you accountable for any decision you\ntake on that basis.\nof protection of the data transferred up to the EU standard of essential equivalence. This step is only\nnecessary if your assessment reveals that the third country legislation and/or practices impinge on the\neffectiveness of the Article 46 GDPR transfer tool you are relying on or you intend to rely on in the\n4",
+        "take into account the particular situation of the data importer, e.g. legislation and regulations of\nthe third country to which the data importer is subject to, and should be developed where\npossible in cooperation with the data exporter.\nin the third country is compatible with EU law.102 When the request is incompatible, these\npolicies would not suffice to ensure an equivalent level of protection of the personal data and,\nas said above, transfers must be stopped or appropriate supplementary measures to avoid the\naccess must be put in place.\nThese records should be made available to the data exporter, who should in turn provide them to\nthe data subjects concerned.",
+        "47. You may also take into consideration documented practical experience of the importer with\nrelevant prior instances of requests for access received from public authorities in the third\ncountry. You will only be able to use the experience of the importer as an additional source of\ninformation if the legal framework of the third country does not prohibit the importer to provide\ninformation on requests for disclosure from public authorities or on the absence of such requests\n(and you should also document such an assessment). You must however note that the absence of",
+        "104. Conditions for effectiveness:\n- This clause could be effective in those situations where the need for technical measures has\nbeen identified by the exporter. It would then have to be provided in a legal form to ensure\n105. The exporter could add annexes to the contract with information that the importer would have\nprovided before the conclusion of the contract, based on its best efforts, on the access to data by\npublic authorities, including in the field of intelligence, provided the legislation complies with the\nEDPB European Essential Guarantees, in the destination country. This might help the data\nexporter to meet its obligation to document its assessment of the level of protection in the third\ncountry. It may also underscore the obligation of the importer to assist the exporter in its\nassessment and engage its liability in providing it with information that is objective, reliable,\nrelevant, verifiable and publicly available or otherwise accessible information.\nexporter.",
+        "departments-) and dates of the checks. Reports should be endorsed by the legal representative of the exporter.\nprotect personal data during its transmission and processing in the third country of destination (e.g. end-to-end\nencryption of data \u2013 see examples of technical supplementary measures in Annex 2-) if your analysis of the\napplicable legislation of the third country of destination indicates that access to data may also take place, even\nin the absence of the importer\u2019s intervention, at this moment of the transfer. You may have already foreseen\nsuch measures with the importer acting as controller or processor in accordance with Article 32 of the GDPR.\n56 See Annex 3 for a non-exhaustive list of sources of information that you and the importer may use.",
+        "125. Conditions for effectiveness:\n- This notification could alert the data subject to potential accesses by public authorities in third\ncountries to his/her data. It could thus enable the data subject to seek additional information\nwith the exporters and to lodge a claim with his/her competent supervisory authority. This\nclause could also address and compensate some of the difficulties an individual may face in\ndemonstrating his/her standing (locus standi) before third country courts to challenge the\npublic authorities\u2019 access to his/her data.\n- National regulations and policies may prevent this notification to the data subject. The\nexporter and importer could nonetheless commit to informing the data subject as soon as the\nrestrictions on the disclosure of data are lifted and to make its best efforts to obtain the waiver\nof the prohibition to disclose. At a minimum, the exporter or the competent supervisory\nauthority could notify the data subject of the suspension or termination of the transfer of\nhis/her personal data due to the importer\u2019s inability to comply with its contractual\ncommitments as a result of its receipt of a request for access.",
+        "A third step is to assess if there is anything in the law and/or practices in force of the third country\nthat may impinge on the effectiveness of the appropriate safeguards of the transfer tools you are\nrelying on, in the context of your specific transfer. Your assessment should be focused first and\nforemost on third country legislation that is relevant to your transfer and the Article 46 GDPR transfer\ntool you are relying on. Examining also the practices of the third country\u2019s public authorities will allow\nAdopted\n3"
+      ],
+      "ragas": {
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "llm_context_precision_with_reference": 0.5,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "If the European Commission has adopted an adequacy decision for the destination country, what further steps must the exporter take?",
+      "expected_version": "both",
+      "retrieved_versions": [
+        "v2",
+        "v1",
+        "v1",
+        "v2",
+        "v2"
+      ],
+      "retrieval_ms": 39.3,
+      "top1_right_version": null,
+      "both_or_right_in_top5": null,
+      "answer": "If the European Commission has adopted an adequacy decision for the destination country that is still in force, the exporter does not need to take any further steps other than monitoring that the adequacy decision remains valid.\n\n*   **Source:** `edpb_rec_01_2020_v1_2020-11.pdf`, Page 2, Line 33, Version 1.0 (Adopted 2020-11-10)\n    *   **Citation:** [edpb_rec_01_2020_v1_2020-11.pdf, Page 2, Line 33, version 1.0, adopted 2020-11-10]\n*   **Source:** `edpb_rec_01_2020_v2_2021-06.pdf`, Page 3, Line 33, Version 2.0 (Adopted 2021-06-18)\n    *   **Citation:** [edpb_rec_01_2020_v2_2021-06.pdf, Page 3, Line 33, version 2.0, adopted 2021-06-18]\n\n**Note on additional measures:**\nWhile the documents state that no further steps are required regarding transfer tools if an adequacy decision is in force, they also note that exporters may still be required to implement specific data protection measures (such as encryption) depending on the concrete circumstances of the transfer, even if the importer is covered by an adequacy decision.\n\n*   **Source:** `edpb_rec_01_2020_v1_2020-11.pdf`, Page 22, Line 28, Version 1.0 (Adopted 2020-11-10)\n    *   **Citation:** [edpb_rec_01_2020_v1_2020-11.pdf, Page 22, Line 28, version 1.0, adopted 2020-11-10]\n\n**What is not covered:**\nThe documents do not specify which particular data protection measures (e.g., specific encryption standards) an exporter must implement if required by the concrete circumstances of the transfer. They only state that such measures may be required.",
+      "retrieved_contexts": [
+        "wherever it is processed. You must also verify that the data you transfer is adequate, relevant and\nlimited to what is necessary in relation to the purposes for which it is transferred to and processed in\nthe third country.\nV GDPR. If the European Commission has already declared the country, region or sector to which you\nare transferring the data as adequate, through one of its adequacy decisions under Article 45 GDPR or\nunder the previous Directive 95/46 as long as the decision is still in force, you will not need to take any\nfurther steps, other than monitoring that the adequacy decision remains valid. In the absence of an\nadequacy decision, you need to rely on one of the transfer tools listed under Articles 46 GDPR for\ntransfers that are regular and repetitive. Only in some cases of occasional and non-repetitive transfers\nAdopted - version for public consultations\n2",
+        "wherever it is processed. You must also verify that the data you transfer is adequate, relevant and\nlimited to what is necessary in relation to the purposes for which it is processed.\nV GDPR. If the European Commission has already declared the country, region or sector to which you\nare transferring the data as adequate, through one of its adequacy decisions under Article 45 GDPR or\nunder the previous Directive 95/46 as long as the decision is still in force, you will not need to take any\nfurther steps, other than monitoring that the adequacy decision remains valid. In the absence of an\nadequacy decision, you need to rely on one of the transfer tools listed under Articles 46 GDPR. Only in",
+        "16. The effect of such an adequacy decision is that personal data can flow from the EEA to that third\ncountry without any Article 46 GDPR transfer tool being necessary.\n17. Adequacy decisions may cover a country as a whole or be limited to a part of it. Adequacy",
+        "Adequacy decisions may cover a country as a whole or be limited to a part of it. Adequacy decisions\nHowever, adequacy decisions do not prevent data subjects from filing a complaint. Nor do they prevent",
+        "A second step you must take is to identify the transfer tools you are relying on amongst those Chapter\nV GDPR lists and envisages.\nAdequacy decisions\n15.\nThe effect of such an adequacy decision is that personal data can flow from the EEA to that third\ncountry without any Article 46 GDPR transfer tool being necessary.\nby which to obtain a copy of them or where they have been made available. The information provided to the\ndata subject must be correct and current, especially in light of the Court\u2019s case law concerning transfers.",
+        "14. A second step you must take is to identify the transfer tools you are relying on amongst those\nChapter V GDPR lists and envisages.\nAdequacy decisions\n15. The European Commission may recognise through its adequacy decisions relating to some or all\nby which to obtain a copy of them or where they have been made available. The information provided to the\ndata subject must be correct and current, especially in light of the Court\u2019s case law concerning transfers.",
+        "33 C-311/18 (Schrems II), paragraphs 118 - 120. Supervisory authorities may not disregard the adequacy decision\nand suspend or prohibit transfers of personal data to such countries citing only the inadequacy of the level of\nprotection. They may only exercise their power to suspend or prohibit transfers of personal data to that third\nunderpins the data processing as such in violation of Article 6 GDPR). Supervisory authorities may examine, with\ncomplete independence, whether the transfer of that data complies with the requirements laid down by the\nGDPR and, where relevant, bring an action before the national courts in order for them, if they have doubts as\nto the validity of the Commission adequacy decision, to make a reference for a preliminary ruling before the\nEuropean Court of Justice for the purposes of examining its validity.\nAdopted - version for public consultations\n10",
+        "with Articles 25 and 32 GDPR in the concrete circumstances of the transfer. In other words, exporters\nmay be required to implement the measures described in this paper even if their data importers are\ncovered by an adequacy decision, just as controllers and processors may be required to implement\nthem when data is processed within the EEA.\n3. the strength of the encryption takes into account the specific time period during which the\nconfidentiality of the encrypted personal data must be preserved,\nAdopted - version for public consultations\n22"
+      ],
+      "ragas": {
+        "faithfulness": 0.667,
+        "answer_relevancy": 0.983,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "question": "Under version 2.0, does the absence of prior requests for access received by the importer allow a transfer to proceed without supplementary measures?",
+      "expected_version": "v2",
+      "retrieved_versions": [
+        "v2",
+        "v2",
+        "v2",
+        "v2",
+        "v2"
+      ],
+      "retrieval_ms": 47.5,
+      "top1_right_version": true,
+      "both_or_right_in_top5": true,
+      "answer": "Under version 2.0, the absence of prior requests for access received by the importer can never be considered, by itself, as a decisive factor on the effectiveness of the Article 46 GDPR transfer tool that allows the transfer. Consequently, if you wish to proceed with the transfer, you must consider adopting supplementary measures where appropriate; if you cannot find effective supplementary measures, you must not transfer the personal data.\n\nThe documents do not state whether the absence of prior requests alone is sufficient to allow a transfer to proceed without supplementary measures.",
+      "retrieved_contexts": [
+        "47. You may also take into consideration documented practical experience of the importer with\nrelevant prior instances of requests for access received from public authorities in the third\ncountry. You will only be able to use the experience of the importer as an additional source of\ninformation if the legal framework of the third country does not prohibit the importer to provide\ninformation on requests for disclosure from public authorities or on the absence of such requests\n(and you should also document such an assessment). You must however note that the absence of\nprior instances of requests received by the importer can never be considered, by itself, as a\ndecisive factor on the effectiveness of the Article 46 GDPR transfer tool that allows the transfer",
+        "- Does publicly available information you obtained on U.S. case law and reports from oversight bodies,\ncivil society organisations, and academic institutions60 reveal data importers of the same sector as your\nimporter have received requests for access to data for similar transferred data in the past?\nThe answers to these questions that you obtain through your overall assessment lead you to conclude\nthat:\n- Section 702 FISA applies in practice to your particular transfer and therefore, impinges on the\neffectiveness of your Article 46 GDPR transfer tool. Consequently, if you wish to proceed with the\ntransfer, you must consider, where appropriate in collaboration with the importer, if you can adopt\nsupplementary measures that ensure effectively a level of protection of the transferred data\nessentially equivalent to that guaranteed in the EEA. If you cannot find effective supplementary\nmeasures, you must not transfer the personal data.\nOr\n- Section 702 FISA does not apply in practice to your particular transfer and therefore, does not impinge\non the effectiveness of your Article 46 GDPR transfer tool. You may then proceed with the transfer\nwithout any supplementary measures.\nStep 4: Adopt supplementary measures",
+        "2. To adopt appropriate supplementary measures that ensure effectively a level of protection of the\ndata transferred essentially equivalent to that guaranteed in the EEA; or\n3. To look at other objective, reliable, relevant, verifiable and preferably publicly available information\n(which may include information provided to you by your data importer) to clarify the scope of\napplication in practice of Section 702 FISA to your particular transfer. This information should provide\nanswers to some relevant questions, such as the following:\n- Does publicly available information show that there is a legal prohibition of informing about a specific\nrequest for access to data received and wide restrictions on providing general information about\nrequests for access to data received or the absence of requests received?\naccess to data from U.S. public authorities in the past and that it is not prohibited from providing\ninformation about such requests or their absence?",
+        "(3) indicate which measures are taken to prevent the access to transferred data (if any);\n(4) provide sufficiently detailed information on all requests of access to personal data by public\nauthorities which the importer has received over a specified period of time,93 in particular in\nthe areas mentioned under (1) above and comprising information about the requests\nreceived, the data requested, the requesting body and the legal basis for disclosure and to\nwhat extent the importer has disclosed the data request;94\n(5) specify whether and to what extent the importer is legally prohibited to provide the\ninformation mentioned under (1) \u2013 (5) above.\n94 Complying with this duty does not as such amount to providing for an appropriate level of protection. At the\nsame time any inappropriate disclosure that has actually happened leads to the necessity of implementing\nsupplementary measures.",
+        "legislation that your Article 46 GDPR transfer tool can be effectively applied. You will have to\ncheck if there are indications of practices in force in the country that are incompatible with EU\nlaw and the commitments of the Article 46 GDPR transfer tool. If there are incompatible\nwithout adequate supplementary measures), an essentially equivalent level of protection. In\nsuch case, if you wish to proceed with the transfer, you will have to implement adequate\nsupplementary measures.\nof this problematic legislation.51\nIn light of uncertainties surrounding the potential application of problematic legislation to your\ntransfer, you may then decide to:\n\uf0b7\nSuspend the transfer;\n\uf0b7",
+        "(i.e. impinging on the transfer tool\u2019s contractual guarantee of an essentially equivalent level of\nprotection and not meeting EU standards on fundamental rights, necessity and proportionality).\nIn the first two situations, you will have to suspend the transfer or implement adequate supplementary\nmeasures if you wish to proceed with it.\nIn the third situation, in light of uncertainties surrounding the potential application of problematic\nlegislation to your transfer, you may decide to: suspend the transfer; implement supplementary\nmeasures to proceed with it; or alternatively, you may decide to proceed with the transfer without\nimplementing supplementary measures if you consider and are able to demonstrate and document\nthat you have no reason to believe that relevant and problematic legislation will be interpreted and/or\napplied in practice so as to cover your transferred data and importer.",
+        "the data importer, which are capable of impinging on the transfer tool\u2019s contractual\nguarantees of an essentially equivalent level of protection to that guaranteed in the EEA;\nor\n\uf0b7\nAlternatively, you may decide to proceed with the transfer without being required to\nimplement supplementary measures, if you consider that you have no reason to believe\nthat relevant and problematic legislation will be applied, in practice, to your transferred\ndata and/or importer. You will need to have demonstrated and documented through your",
+        "114. This inability to comply may result from changes in the third country\u2019s legislation or practice.98\nThe clauses could set specific and strict time limits and procedures for the swift suspension of the\ntransfer of data and/or the termination of the contract and the importer\u2019s return or deletion of\nthe data received. Keeping track of the requests received, their scope, and the effectiveness of\nthe measures adopted to counter them, should provide the exporter with sufficient indications to\nexercise its duty to suspend or end the transfer and/or terminate the contract.\n115. Conditions for effectiveness:\n- The notification needs to take place before access is granted to the data. Otherwise, by the"
+      ],
+      "ragas": {
+        "faithfulness": 0.6,
+        "answer_relevancy": 0.816,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 0.333
+      }
+    }
+  ]
+}

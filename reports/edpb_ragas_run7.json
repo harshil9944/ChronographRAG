@@ -1,0 +1,15 @@
+{
+  "sample_count": 19,
+  "faithfulness": 0.7137651821862349,
+  "answer_relevancy": 0.8823771416150958,
+  "context_precision": 0.6176691728868693,
+  "context_recall": 0.7456140350877193,
+  "retrieval_ms": 81.3,
+  "targets_met": false,
+  "targets": {
+    "faithfulness": 0.9,
+    "answer_relevancy": 0.85,
+    "context_precision": 0.85,
+    "retrieval_ms": 2000.0
+  }
+}
